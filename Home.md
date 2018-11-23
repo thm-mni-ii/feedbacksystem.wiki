@@ -12,6 +12,10 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses | GET      |  _no parameter_  | Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges. |
 | /api/v1/courses | POST      |    name, description, standard_task_typ | Create a course, if user is `dozent` or `admin`.|
 | /api/v1/courses/:id | GET      |    _no parameter_  | detailed course information,  |
-| /api/v1/tasks/:id/result | GET      |    jwt_token | for a given task_id (`id`) the saved results get printed |
-| /api/v1/tasks/:id/submit | POST      | data, jwt_token | submit a solution for a given task_id (`id`), former `CheckController` which is deprecated now. |
-| /api/v1/tasks/:id/ | GET      | jwt_token | get task details for a given task_id (`id`) |
+| /api/v1/courses/:id/subscribe | POST      |    _no parameter_  | a student can subscribe a course  |
+| /api/v1/courses/:id/grant | POST      |    username, grant_type="edit"  | a course editor can grand another user to edit this course. More types are not implemented yet.  |
+| /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
+| /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
+| /api/v1/tasks/:id/submit | POST      | data | submit a solution for a given task_id (`id`), former `CheckController` which is deprecated now. |
+| /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
+| /api/v1/tasks/:id/submissions | GET      |  _no parameter_  | as student get submissions for a task |
