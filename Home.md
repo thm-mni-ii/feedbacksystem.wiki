@@ -23,4 +23,6 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
 | /api/v1/tasks/:id/submit | POST      | data | submit a solution for a given task_id (`id`), former `CheckController` which is deprecated now. |
 | /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
+| /api/v1/tasks/:id/ | PUT      |  name, description, filename, test_type  | update details for a task by task_id (`id`) |
+| /api/v1/tasks/:id/ | DELETE      |  _no parameter_  | remove a task by (`id`) |
 | /api/v1/tasks/:id/submissions | GET      |  _no parameter_  | as student get submissions for a task |
