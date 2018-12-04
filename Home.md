@@ -18,7 +18,8 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses/all | GET      |    _no parameter_  | get all courses for searching purpose |
 | /api/v1/courses/:id/subscribe | POST      |    _no parameter_  | a student can subscribe a course  |
 | /api/v1/courses/:id/unsubscribe | POST      |    _no parameter_  | a student can unsubscribe a course  |
-| /api/v1/courses/:id/grant | POST      |    username, grant_type="edit"  | a course editor can grand another user to edit this course. More types are not implemented yet.  |
+| /api/v1/courses/:id/grant/tutor | POST      |    username | a course docent can grand another user as tutor for this course|
+| /api/v1/courses/:id/deny/tutor | POST      |    username | a course docent can revoke grands (deny) an existing tutor for this course|
 | /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
 | /api/v1/courses/:id/tasks | POST      |    name, description, filename, test_type | docents can create a task for a course |
 | /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
