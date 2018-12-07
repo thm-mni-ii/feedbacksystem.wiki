@@ -36,6 +36,13 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/testsystems/:id | PUT  | name, description, supported_formats, machine_port, machine_ip | Only Admin  can update this information. At least one of the parameter is required. |
 | /api/v1/testsystems/:id | GET | _no parameter_  | Provides Testsystem details. Only Admin can access this information.|
 | /api/v1/testsystems/:id | DELETE | _no parameter_  | Only Admin can delete this information.|
+| /api/v1/users | GET | _no parameter_  | (Only) Admin can get all registered users. |
+| /api/v1/users/grant/moderator | POST | username  | (Only) Admin can grant a registered user as moderator. |
+| /api/v1/users/grant/admin | POST | username  | (Only) Admin can grant a registered user as admin. |
+| /api/v1/users/:username | DELETE | _no parameter_  | (Only) Admin can delete a registered user by its `username`. |
+| /api/v1/users/revoke| POST | username  | (Only) Admin can revoke a global role from a user. After revoking. User has global role = 16 (student). Please provide user's `username`. |
+| /api/v1/users/last_logins| GET | sort  | (Only) Admin get a list of all users' last logins. `sort` can be `asc` or `desc`. |
+
 
 
 
