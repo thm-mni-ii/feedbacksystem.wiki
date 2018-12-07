@@ -30,7 +30,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
 | /api/v1/tasks/:id/ | PUT      |  name, description, filename, test_type  | update details for a task by task_id (`id`) |
 | /api/v1/tasks/:id/ | DELETE      |  _no parameter_  | remove a task by (`id`) |
-| /api/v1/tasks/:id/submissions | GET      |  _no parameter_  | as student get submissions for a task |
+| /api/v1/tasks/:id/submissions | GET      |  _no parameter_  | as docent get all submissions for a task by all students |
 | /api/v1/testsystems | GET | _no parameter_  | Only Admin can access this information. TODO: Also docents|
 | /api/v1/testsystems | POST | id, name, description, supported_formats, machine_port, machine_ip   | Only Admin can create a testsystem. `id` means a unique testsystem short name.|
 | /api/v1/testsystems/:id | PUT  | name, description, supported_formats, machine_port, machine_ip | Only Admin  can update this information. At least one of the parameter is required. |
