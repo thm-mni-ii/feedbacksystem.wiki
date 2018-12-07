@@ -22,8 +22,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses/:id/deny/tutor | POST      |    username | a course docent can revoke grands (deny) an existing tutor for this course|
 | /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
 | /api/v1/courses/:id/tasks | POST      |    name, description, filename, test_type | docents can create a task for a course |
-| /api/v1/courses/submissions | GET      |    _no parameter_  | user get all results of all courses of all tasks  
- of all submissions|
+| /api/v1/courses/submissions | GET      |    _no parameter_  | user get all results of all courses of all tasks of all submissions|
 | /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
 | /api/v1/tasks/:id/submit | POST      | data | submit a solution for a given task_id (`id`), former `CheckController` which is deprecated now. |
 | /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
