@@ -18,6 +18,8 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses/all | GET      |    _no parameter_  | get all courses for searching purpose |
 | /api/v1/courses/:id/subscribe | POST      |    _no parameter_  | a student can subscribe a course  |
 | /api/v1/courses/:id/unsubscribe | POST      |    _no parameter_  | a student can unsubscribe a course  |
+| /api/v1/courses/:id/grant/docent | POST     |  username | admin can grand docent rights to an user for this course|
+| /api/v1/courses/:id/deny/docent | POST     |  username | admin can revoke docent rights from an user for this course|
 | /api/v1/courses/:id/grant/tutor | POST      |    username | a course docent can grand another user as tutor for this course|
 | /api/v1/courses/:id/deny/tutor | POST      |    username | a course docent can revoke grands (deny) an existing tutor for this course|
 | /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
