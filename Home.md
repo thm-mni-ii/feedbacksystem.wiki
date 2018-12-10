@@ -23,10 +23,10 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses/:id/grant/tutor | POST      |    username | a course docent can grand another user as tutor for this course|
 | /api/v1/courses/:id/deny/tutor | POST      |    username | a course docent can revoke grands (deny) an existing tutor for this course|
 | /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
-| /api/v1/courses/:id/tasks | POST      |    name, description, filename, test_type, file | docents can create a task for a course. `file` is a base64 content of a file. |
+| /api/v1/courses/:id/tasks | POST      |    name, description, test_type | docents can create a task for a course. Returns a upload URL which expects an Multipart File (field: `file` ).|
 | /api/v1/courses/submissions | GET      |    _no parameter_  | user get all results of all courses of all tasks of all submissions|
 | /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
-| /api/v1/tasks/:id/submit | POST      | data | submit a solution for a given task_id (`id`), former `CheckController` which is deprecated now. |
+| /api/v1/tasks/:id/submit | POST      | [data] | submit a solution for a given task_id (`id`). Returns a upload URL which expects an Multipart File (field: `file` ), if user send no data. |
 | /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
 | /api/v1/tasks/:id/ | PUT      |  name, description, filename, test_type  | update details for a task by task_id (`id`) |
 | /api/v1/tasks/:id/ | DELETE      |  _no parameter_  | remove a task by (`id`) |
