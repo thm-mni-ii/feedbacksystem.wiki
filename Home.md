@@ -11,9 +11,9 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/login       | POST    | username, password | Perform CAS Login, answers with true or false and sends a JWT in the response header and store user information on local DB.|
 | /api/v1/login/token       | POST    | name | Fake Login by name, sends back a valid token in Header and answer.|
 | /api/v1/courses | GET      |  _no parameter_  | Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges. |
-| /api/v1/courses | POST      |    name, description, standard_task_typ | Create a course, if user is `admin`.|
+| /api/v1/courses | POST      |    name, description, standard_task_typ, course_semester, course_modul_id, anonymous | Create a course, if user is `admin`.|
 | /api/v1/courses/:id | DELETE      |    _no parameter_  | delete course, only if moderator or admin  |
-| /api/v1/courses/:id | PUT      |    name, description, standard_task_typ  | update course information  |
+| /api/v1/courses/:id | PUT      |    name, description, standard_task_typ, course_semester, course_modul_id  | update course information  |
 | /api/v1/courses/:id | GET      |    _no parameter_  | course information and connected task, if user has subscription |
 | /api/v1/courses/all | GET      |    _no parameter_  | get all courses for searching purpose |
 | /api/v1/courses/:id/subscribe | POST      |    _no parameter_  | a student can subscribe a course  |
