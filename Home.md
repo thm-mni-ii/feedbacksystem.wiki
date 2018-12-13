@@ -25,7 +25,6 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
 | /api/v1/courses/:id/tasks | POST      |    name, description, test_type | docents can create a task for a course. Returns a upload URL which expects an Multipart File (field: `file` ).|
 | /api/v1/courses/submissions | GET      |    _no parameter_  | user get all results of all courses of all tasks of all submissions|
-| /api/v1/courses/:courseid/tasks/result | GET |  _no parameter_ | user get all tasks and his submissions of a course (`courseid`) |
 | /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
 | /api/v1/tasks/:id/submit | POST      | [data] | submit a solution for a given task_id (`id`). Returns a upload URL which expects an Multipart File (field: `file` ), if user send no data. |
 | /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
