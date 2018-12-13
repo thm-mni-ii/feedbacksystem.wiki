@@ -1,5 +1,19 @@
 Welcome to the submissioncheck wiki!
 
+# Kafka Communication
+
+From a submission the SecretTokenChecker gets an extra field via Kafka called `submit_typ`. which can be `file` or `data`. Example
+````JavaScript
+{
+  "fileurl" : "https://localhost:8080/api/v1/tasks/10/files/submissions/132/8a616023206bd2c21a4385570b33aaeb8ec0a481",
+  "submit_typ" : "file",
+  "userid" : "blastudent",
+  "taskid" : "10",
+  "submissionid" : "132"
+}
+
+````
+
 # API Overview
 
 _Hint: Parameters are body parameters_
