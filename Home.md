@@ -20,43 +20,41 @@ _Hint: Parameters are body parameters_
 
 For almost request use a Bearer Token which returns in the `login` header.
 
-| URL                 | Method  |Parameters                                 | _Description_  |
-| -------------       |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/login       | POST    | username, password | Perform CAS Login, answers with true or false and sends a JWT in the response header and store user information on local DB.|
-| /api/v1/login/token       | POST    | name | Fake Login by name, sends back a valid token in Header and answer.|
-| /api/v1/courses | GET      |  _no parameter_  | Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges. |
-| /api/v1/courses | POST      |    name, description, standard_task_typ, course_semester, course_modul_id, anonymous | Create a course, if user is `admin`.|
-| /api/v1/courses/:id | DELETE      |    _no parameter_  | delete course, only if moderator or admin  |
-| /api/v1/courses/:id | PUT      |    name, description, standard_task_typ, course_semester, course_modul_id  | update course information  |
-| /api/v1/courses/:id | GET      |    _no parameter_  | course information and connected task, if user has subscription |
-| /api/v1/courses/all | GET      |    _no parameter_  | get all courses for searching purpose |
-| /api/v1/courses/:id/subscribe | POST      |    _no parameter_  | a student can subscribe a course  |
-| /api/v1/courses/:id/unsubscribe | POST      |    _no parameter_  | a student can unsubscribe a course  |
-| /api/v1/courses/:id/grant/docent | POST     |  username | admin can grand docent rights to an user for this course|
-| /api/v1/courses/:id/deny/docent | POST     |  username | admin can revoke docent rights from an user for this course|
-| /api/v1/courses/:id/grant/tutor | POST      |    username | a course docent can grand another user as tutor for this course|
-| /api/v1/courses/:id/deny/tutor | POST      |    username | a course docent can revoke grands (deny) an existing tutor for this course|
-| /api/v1/courses/:id/submissions | GET      |    _no parameter_  | docents get all results of all users of all tasks  |
-| /api/v1/courses/:id/tasks | POST      |    name, description, test_type | docents can create a task for a course. Returns a upload URL which expects an Multipart File (field: `file` ).|
-| /api/v1/courses/submissions | GET      |    _no parameter_  | user get all results of all courses of all tasks of all submissions|
-| /api/v1/tasks/:id/result | GET      |     _no parameter_  | for a given task_id (`id`) the saved results get printed |
-| /api/v1/tasks/:id/submit | POST      | [data] | submit a solution for a given task_id (`id`). Returns a upload URL which expects an Multipart File (field: `file` ), if user send no data. |
-| /api/v1/tasks/:id/ | GET      |  _no parameter_  | get task details for a given task_id (`id`) |
-| /api/v1/tasks/:id/ | PUT      |  name, description, filename, test_type  | update details for a task by task_id (`id`) |
-| /api/v1/tasks/:id/ | DELETE      |  _no parameter_  | remove a task by (`id`) |
-| /api/v1/tasks/:id/submissions | GET      |  _no parameter_  | as docent get all submissions for a task by all students |
-| /api/v1/testsystems | GET | _no parameter_  | Only Admin can access this information. TODO: Also docents|
-| /api/v1/testsystems | POST | id, name, description, supported_formats, machine_port, machine_ip   | Only Admin can create a testsystem. `id` means a unique testsystem short name.|
-| /api/v1/testsystems/:id | PUT  | name, description, supported_formats, machine_port, machine_ip | Only Admin  can update this information. At least one of the parameter is required. |
-| /api/v1/testsystems/:id | GET | _no parameter_  | Provides Testsystem details. Only Admin can access this information.|
-| /api/v1/testsystems/:id | DELETE | _no parameter_  | Only Admin can delete this information.|
-| /api/v1/users | GET | _no parameter_  | (Only) Admin can get all registered users. |
-| /api/v1/users/grant/moderator | POST | username  | (Only) Admin can grant a registered user as moderator. |
-| /api/v1/users/grant/admin | POST | username  | (Only) Admin can grant a registered user as admin. |
-| /api/v1/users/:username | DELETE | _no parameter_  | (Only) Admin can delete a registered user by its `username`. |
-| /api/v1/users/revoke| POST | username  | (Only) Admin can revoke a global role from a user. After revoking. User has global role = 16 (student). Please provide user's `username`. |
-| /api/v1/users/last_logins| GET | sort  | (Only) Admin get a list of all users' last logins. `sort` can be `asc` or `desc`. |
-
-
+| URL           | Method  |Parameters                                 | _Description_  |
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses|GET|_no parameter_|Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges.|
+| /api/v1/courses/:id|GET|_no parameter_|course information and connected task, if user has subscription|
+| /api/v1/courses/all|GET|_no parameter_|get all courses for searching purpose|
+| /api/v1/courses/:id/submissions|GET|_no parameter_|docents get all results of all users of all tasks|
+| /api/v1/courses/submissions|GET|_no parameter_|user get all results of all courses of all tasks of all submissions|
+| /api/v1/tasks/:id/result|GET|_no parameter_|for a given task_id (`id`) the saved results get printed|
+| /api/v1/tasks/:id/|GET|_no parameter_|get task details for a given task_id (`id`)|
+| /api/v1/tasks/:id/submissions|GET|_no parameter_|as docent get all submissions for a task by all students|
+| /api/v1/testsystems|GET|_no parameter_|Only Admin can access this information. TODO: Also docents|
+| /api/v1/testsystems/:id|GET|_no parameter_|Provides Testsystem details. Only Admin can access this information.|
+| /api/v1/users|GET|_no parameter_|(Only) Admin can get all registered users.|
+| /api/v1/users/last_logins|GET|sort|(Only) Admin get a list of all users' last logins. `sort` can be `asc` or `desc`.|
+| /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the response header and store user information on local DB.|
+| /api/v1/login/token|POST|name|Fake Login by name, sends back a valid token in Header and answer.|
+| /api/v1/courses|POST|name, description, standard_task_typ, course_semester, course_modul_id, anonymous|Create a course, if user is `admin`.|
+| /api/v1/courses/:id/subscribe|POST|_no parameter_|a student can subscribe a course|
+| /api/v1/courses/:id/unsubscribe|POST|_no parameter_|a student can unsubscribe a course|
+| /api/v1/courses/:id/grant/docent|POST|username|admin can grand docent rights to an user for this course|
+| /api/v1/courses/:id/deny/docent|POST|username|admin can revoke docent rights from an user for this course|
+| /api/v1/courses/:id/grant/tutor|POST|username|a course docent can grand another user as tutor for this course|
+| /api/v1/courses/:id/deny/tutor|POST|username|a course docent can revoke grands (deny) an existing tutor for this course|
+| /api/v1/courses/:id/tasks|POST|name, description, test_type|docents can create a task for a course. Returns a upload URL which expects an Multipart File (field: `file` )|
+| /api/v1/tasks/:id/submit|POST|[data]|submit a solution for a given task_id (`id`). Returns a upload URL which expects an Multipart File (field: `file` ), if user send no data.|
+| /api/v1/testsystems|POST|id, name, description, supported_formats, machine_port, machine_ip|Only Admin can create a testsystem. `id` means a unique testsystem short name.|
+| /api/v1/users/grant/moderator|POST|username|(Only) Admin can grant a registered user as moderator.|
+| /api/v1/users/grant/admin|POST|username|(Only) Admin can grant a registered user as admin.|
+| /api/v1/users/revoke|POST|username|(Only) Admin can revoke a global role from a user. After revoking. User has global role = 16 (student). Please provide user's `username`.|
+| /api/v1/courses/:id|PUT|name, description, standard_task_typ, course_semester, course_modul_id|update course information|
+| /api/v1/tasks/:id/|PUT|name, description, filename, test_type|update details for a task by task_id (`id`)|
+| /api/v1/testsystems/:id|PUT|name, description, supported_formats, machine_port, machine_ip|Only Admin  can update this information. At least one of the parameter is required.|
+| /api/v1/courses/:id|DELETE|_no parameter_|delete course, only if moderator or admin|
+| /api/v1/tasks/:id/|DELETE|_no parameter_|remove a task by (`id`)|
+| /api/v1/testsystems/:id|DELETE|_no parameter_|Only Admin can delete this information.|
+| /api/v1/users/:username|DELETE|_no parameter_|(Only) Admin can delete a registered user by its `username`.|
 
 
