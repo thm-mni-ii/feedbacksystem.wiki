@@ -55,6 +55,6 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/courses/:id|DELETE|_no parameter_|delete course, only if moderator or admin|
 | /api/v1/tasks/:id/|DELETE|_no parameter_|remove a task by (`id`)|
 | /api/v1/testsystems/:id|DELETE|_no parameter_|Only Admin can delete this information.|
-| /api/v1/users/:username|DELETE|_no parameter_|(Only) Admin can delete a registered user by its `username`.|
+| /api/v1/users/:userID|DELETE|_no parameter_|(Only) Admin can delete a registered user by its `username`.|
 
 
