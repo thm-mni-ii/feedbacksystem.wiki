@@ -32,8 +32,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/tasks/:id/submissions|GET|_no parameter_|as docent get all submissions for a task by all students|
 | /api/v1/testsystems|GET|_no parameter_|Only Admin can access this information. TODO: Also docents|
 | /api/v1/testsystems/:id|GET|_no parameter_|Provides Testsystem details. Only Admin can access this information.|
-| /api/v1/users|GET|_no parameter_|(Only) Admin can get all registered users.|
-| /api/v1/users/last_logins|GET|sort|(Only) Admin get a list of all users' last logins. `sort` can be `asc` or `desc`.|
+| /api/v1/users|GET| after=NULL|DATE, before=NULL|DATE, sort=NULL|asc|desc|(Only) Admin can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
 | /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the response header and store user information on local DB.|
 | /api/v1/login/token|POST|name|Fake Login by name, sends back a valid token in Header and answer.|
 | /api/v1/courses|POST|name, description, standard_task_typ, course_semester, course_modul_id, anonymous|Create a course, if user is `admin`.|
