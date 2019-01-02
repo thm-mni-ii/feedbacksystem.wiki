@@ -54,6 +54,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 | /api/v1/tasks/:id/|DELETE|_no parameter_|remove a task by (`id`)|
 | /api/v1/testsystems/:id|DELETE|_no parameter_|Only Admin can delete this information.|
 | /api/v1/users/:userID|DELETE|_no parameter_|(Only) Admin can delete a registered user by its `username`.|
+| /api/v1/users/|DELETE|user_id_list|(Only) Admin can delete a list of registered user. `user_id_list` is a body parameter and a list containing userids.|
 | /api/v1/users|GET| after=NULL or DATE, before=NULL or DATE, sort=NULL or asc or desc|(Only) Admin can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
 
 
