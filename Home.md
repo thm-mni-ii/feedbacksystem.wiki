@@ -427,6 +427,19 @@ CAS Login
 | /api/v1/courses/:id/tasks|POST|name, description, test_type|docents can create a task for a course. Returns a 
 upload URL which expects an Multipart File (field: `file` )|
 
+*Call:*
+````JavaScript
+{
+	"name": "Aufgabe 42",
+	"description": "Dies ist eine dummy Beschreibung.",
+	"test_type": "FILE",
+	"testsystem_id": "sqlchecker",
+	"deadline": "2018-12-24 23:59:59"
+} 
+
+````
+
+
 *Answer:*
 
 ````JavaScript
