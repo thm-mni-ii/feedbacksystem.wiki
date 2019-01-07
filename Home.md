@@ -578,16 +578,187 @@ upload URL which expects an Multipart File (field: `file` )|
 | /api/v1/courses/:id|PUT|name, description, standard_task_typ, course_semester, course_modul_id|update course information|
 
 
+*Call:*
+
+````JavaScript
+{
+    "description": "yet an updated entry",
+    "name": "course no 8 nach Update",
+    "standard_task_typ": "FILE",
+    "course_semester": "WS18/19",
+    "course_modul_id": "CS2020"
+}
+
+````
+
+
+*Answer:*
+
+````JavaScript
+
+{
+    "success": true
+}
+
+````
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/|PUT|name, description, filename, test_type|update details for a task by task_id (`id`)|
+
+*Call:*
+
+````JavaScript
+{
+    "name": "NAME",
+    "description": "Anotzher desc",
+    "deadline": "2018-12-20 12:00:15",
+    "test_type": "FILE"
+}
+````
+
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true,
+    "upload_url": "https://localhost:8080/api/v1/tasks/12/testfile/upload"
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/testsystems/:id|PUT|name, description, supported_formats, machine_port, machine_ip|Only Admin  can update this information. At least one of the parameter is required.|
+
+*Call:*
+
+````JavaScript
+{
+    "machine_port": 1234,
+    "name": "a new very checker",
+    "description": "XXXXX",
+    "supported_formats": ".sql, "
+}
+
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:id|DELETE|_no parameter_|delete course, only if moderator or admin|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/|DELETE|_no parameter_|remove a task by (`id`)|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/testsystems/:id|DELETE|_no parameter_|Only Admin can delete this information.|
-| /api/v1/users/:userID|DELETE|_no parameter_|(Only) Admin can delete a registered user by its `username`.|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/users/:userid|DELETE|_no parameter_|(Only) Admin can delete a registered user by its `username`.|
+
+*Answer:*
+
+````JavaScript
+{
+    "deletion": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/users/|DELETE|user_id_list|(Only) Admin can delete a list of registered user. `user_id_list` is a body parameter and a list containing userids.|
+
+*Call:*
+
+````JavaScript
+
+{
+    "user_id_list": [
+        12,
+        423,
+        51,
+        45
+    ]
+}
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "batch_delete": false
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/users|GET| after=NULL or DATE, before=NULL or DATE, sort=NULL or asc or desc|(Only) Admin can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
 
+*Call:*
+
+````JavaScript
+// example
+https://localhost:8080/api/v1/users?before=2018-12-10&sort=desc
+````
+
+
+*Answer:*
+
+````JavaScript
+[
+    {
+        "email": null,
+        "username": "docent",
+        "surname": null,
+        "role_id": 8,
+        "user_id": 58,
+        "prename": null,
+        "last_login": 1543942149000
+    },
+    {
+        "email": "test",
+        "username": "hiwi",
+        "surname": "super",
+        "role_id": 16,
+        "user_id": 2,
+        "prename": "TEST",
+        "last_login": 1543942146000
+    }
+]
+
+````
 
