@@ -20,10 +20,59 @@ _Hint: Parameters are body parameters_
 
 For almost request use a Bearer Token which returns in the `login` header.
 
-| URL           | Method  |Parameters                                 | _Description_  |
+| URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses|GET|_no parameter_|Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges.|
+| /api/v1/courses|GET|_no parameter_|Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges.| 
+
+*Answer*
+
+````JavaScript
+[
+    {
+        "course_description": "Der Kurs gehört dem Admin",
+        "role_id": "4",
+        "role_name": "docent",
+        "course_name": "Admin Kurse",
+        "course_modul_id": null,
+        "course_id": 1,
+        "course_semester": null,
+        "course_docent": [
+            {
+                "user_id": "54",
+                "prename": "prof",
+                "surname": "prof",
+                "email": null
+            }
+        ]
+    }
+]   
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:id|GET|_no parameter_|course information and connected task, if user has subscription|
+
+*Answer*
+
+````JavaScript
+{
+    "course_description": "Compielerbau SS18",
+    "creator": "1",
+    "course_name": "Compilerbau",
+    "tasks": [
+        {
+            "course_id": "2",
+            "task_id": "3",
+            "task_name": "NAME",
+            "task_description": "Anotzher desc"
+        }
+    ],
+    "course_id": "2"
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/all|GET|_no parameter_|get all courses for searching purpose|
 | /api/v1/courses/:id/submissions|GET|_no parameter_|docents get all results of all users of all tasks|
 | /api/v1/courses/submissions|GET|_no parameter_|user get all results of all courses of all tasks of all submissions|
