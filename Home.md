@@ -74,8 +74,112 @@ For almost request use a Bearer Token which returns in the `login` header.
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/all|GET|_no parameter_|get all courses for searching purpose|
+
+*Answer*
+
+````JavaScript
+
+[
+    {
+        "course_description": "another dummy entry",
+        "role_name": "docent",
+        "course_name": "course no 42",
+        "course_modul_id": null,
+        "course_id": 4,
+        "course_semester": null,
+        "course_docent": [
+            {
+                "user_id": "53",
+                "prename": "bmnn57",
+                "surname": "",
+                "email": ""
+            },
+            {
+                "user_id": "54",
+                "prename": "prof",
+                "surname": "prof",
+                "email": null
+            }
+        ]
+    }
+]
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:id/submissions|GET|_no parameter_|docents get all results of all users of all tasks|
+
+*Answer:*
+
+````JavaScript
+[
+    {
+        "submissions": [
+            {
+                "email": "",
+                "username": "bmnn57",
+                "exitcode": null,
+                "result": "correct: token and md5 hash are identical",
+                "passed": "0",
+                "surname": "",
+                "user_id": "53",
+                "prename": "bmnn57",
+                "submission_id": "39"
+            },
+            {
+                "email": null,
+                "username": "test-user",
+                "exitcode": null,
+                "result": "fault: token and md5 hash are not identical\n",
+                "passed": "1",
+                "surname": null,
+                "user_id": "76",
+                "prename": null,
+                "submission_id": "242"
+            }
+        ],
+        "course_description": "Compielerbau SS18",
+        "creator": "1",
+        "course_name": "Compilerbau",
+        "course_id": "2"
+    }
+]
+
+````
+
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/submissions|GET|_no parameter_|user get all results of all courses of all tasks of all submissions|
+
+*Answer:*
+
+````JavaScript
+
+[
+    {
+        "course_description": "Compielerbau SS18",
+        "submit_date": 1543407947000,
+        "exitcode": null,
+        "result": null,
+        "task_name": "NAME",
+        "passed": 0,
+        "result_date": null,
+        "course_name": "Compilerbau",
+        "course_id": 2,
+        "task_id": 3,
+        "task_description": "Another desc",
+        "submission_id": 53
+    }
+]
+
+````
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/result|GET|_no parameter_|for a given task_id (`id`) the saved results get printed|
 | /api/v1/tasks/:id/|GET|_no parameter_|get task details for a given task_id (`id`)|
 | /api/v1/tasks/:id/submissions|GET|_no parameter_|as docent get all submissions for a task by all students|
