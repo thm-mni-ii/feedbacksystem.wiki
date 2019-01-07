@@ -371,17 +371,125 @@ CAS Login
 {
     "success": true
 }
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/grant/tutor|POST|username|a course docent can grand another user as tutor for this course|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/grant/docent|POST|username|admin can grand docent rights to an user for this course|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/deny/docent|POST|username|admin can revoke docent rights from an user for this course|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/deny/tutor|POST|username|a course docent can revoke grands (deny) an existing tutor for this course|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/tasks|POST|name, description, test_type|docents can create a task for a course. Returns a 
+upload URL which expects an Multipart File (field: `file` )|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true,
+    "taskid": 113,
+    "upload_url": "https://localhost:8080/api/v1/tasks/113/testfile/upload"
+}
 
 ````
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:id/grant/docent|POST|username|admin can grand docent rights to an user for this course|
-| /api/v1/courses/:id/deny/docent|POST|username|admin can revoke docent rights from an user for this course|
-| /api/v1/courses/:id/grant/tutor|POST|username|a course docent can grand another user as tutor for this course|
-| /api/v1/courses/:id/deny/tutor|POST|username|a course docent can revoke grands (deny) an existing tutor for this course|
-| /api/v1/courses/:id/tasks|POST|name, description, test_type|docents can create a task for a course. Returns a upload URL which expects an Multipart File (field: `file` )|
 | /api/v1/tasks/:id/submit|POST|[data]|submit a solution for a given task_id (`id`). Returns a upload URL which expects an Multipart File (field: `file` ), if user send no data.|
+
+**Method 1**
+
+*Call*
+````JavaScript
+{"data":"2f2d45032dbe9c1b5e9cab6f6059df1d"}
+
+````
+
+
+*Answer:*
+
+````JavaScript
+{
+    "success": "true",
+    "taskid": "9",
+    "submissionid": "250",
+    "upload_url": null
+}
+
+````
+
+
+**Method 2**
+
+*Call*
+````JavaScript
+{}
+
+````
+
+
+*Answer:*
+
+````JavaScript
+{
+    "success": "true",
+    "taskid": "9",
+    "submissionid": "251",
+    "upload_url": "https://localhost:8080/api/v1/tasks/9/submissions/251/file/upload"
+}
+
+````
+
+
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/testsystems|POST|id, name, description, supported_formats, machine_port, machine_ip|Only Admin can create a testsystem. `id` means a unique testsystem short name.|
 | /api/v1/users/grant/moderator|POST|username|(Only) Admin can grant a registered user as moderator.|
 | /api/v1/users/grant/admin|POST|username|(Only) Admin can grant a registered user as admin.|
