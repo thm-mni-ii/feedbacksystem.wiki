@@ -264,19 +264,118 @@ For almost request use a Bearer Token which returns in the `login` header.
 *Answer:*
 
 ````JavaScript
+[
+    {
+        "name": "Secretoken Checker",
+        "testsystem_id": "java1",
+        "description": "Sectretoken",
+        "machine_port": "8000",
+        "machine_ip": "000.000.000.000",
+        "supported_formats": "BASH"
+    }
+]
 
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/testsystems/:id|GET|_no parameter_|Provides Testsystem details. Only Admin can access this information.|
+
+*Answer:*
+
+````JavaScript
+{
+    "name": "Secretoken Checker",
+    "testsystem_id": "secrettokenchecker",
+    "description": "Sectretoken",
+    "machine_port": "8000",
+    "machine_ip": "machine_ip",
+    "supported_formats": "BASH"
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the 
+
+````JavaScript
+<html>
+CAS Login
+</html>
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/login/token|POST|name|Fake Login by name, sends back a valid token in Header and answer.|
+
+*Answer:*
+
+````JavaScript
+/*Only for dev.*/
+
+{
+    "token": "eyJh..."
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses|POST|name, description, standard_task_typ, course_semester, course_modul_id, anonymous|Create a course, if user is `admin`.|
+
+*Call*
+````JavaScript
+{
+    "description": "another dummy entry",
+    "name": "course no 42",
+    "standard_task_typ": "SQL",
+    "course_semester": "WS18/19",
+    "course_modul_id": "CS2020",
+    "anonymous": false
+}
+
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "course_id": 81
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/subscribe|POST|_no parameter_|a student can subscribe a course|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": false
+}
 
 ````
 
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/testsystems/:id|GET|_no parameter_|Provides Testsystem details. Only Admin can access this information.|
-| /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the response header and store user information on local DB.|
-| /api/v1/login/token|POST|name|Fake Login by name, sends back a valid token in Header and answer.|
-| /api/v1/courses|POST|name, description, standard_task_typ, course_semester, course_modul_id, anonymous|Create a course, if user is `admin`.|
-| /api/v1/courses/:id/subscribe|POST|_no parameter_|a student can subscribe a course|
 | /api/v1/courses/:id/unsubscribe|POST|_no parameter_|a student can unsubscribe a course|
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:id/grant/docent|POST|username|admin can grand docent rights to an user for this course|
 | /api/v1/courses/:id/deny/docent|POST|username|admin can revoke docent rights from an user for this course|
 | /api/v1/courses/:id/grant/tutor|POST|username|a course docent can grand another user as tutor for this course|
