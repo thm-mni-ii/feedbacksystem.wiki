@@ -177,13 +177,100 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 ````
 
-
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/result|GET|_no parameter_|for a given task_id (`id`) the saved results get printed|
+
+*Answer:*
+
+````JavaScript
+
+[
+    {
+        "submit_date": "2018-11-12 09:58:59",
+        "exitcode": null,
+        "result": "correct: token and md5 hash are identical",
+        "submission_data": null,
+        "task_name": "NAME",
+        "passed": "0",
+        "user_id": "53",
+        "result_date": null,
+        "filename": null,
+        "course_id": "2",
+        "task_id": "3",
+        "submission_id": "39"
+    }
+]
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/|GET|_no parameter_|get task details for a given task_id (`id`)|
+
+*Answer:*
+
+````JavaScript
+
+{
+    "testsystem_id": "secrettokenchecker",
+    "task_name": "Aufgbe9",
+    "test_type": "FILE",
+    "course_id": "4",
+    "task_id": "9",
+    "task_description": "test"
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/submissions|GET|_no parameter_|as docent get all submissions for a task by all students|
+
+*Answer:*
+
+````JavaScript
+
+[
+    {
+        "email": "",
+        "username": "bmnn57",
+        "exitcode": null,
+        "result": "correct: token and md5 hash are identical",
+        "passed": "0",
+        "surname": "",
+        "user_id": "53",
+        "prename": "bmnn57",
+        "submission_id": "39"
+    },
+    {
+        "email": "",
+        "username": "bmnn57",
+        "exitcode": null,
+        "result": "fault: token and md5 hash are not identical",
+        "passed": "1",
+        "surname": "",
+        "user_id": "53",
+        "prename": "bmnn57",
+        "submission_id": "40"
+    }
+]
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/testsystems|GET|_no parameter_|Only Admin can access this information. TODO: Also docents|
+
+*Answer:*
+
+````JavaScript
+
+
+````
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/testsystems/:id|GET|_no parameter_|Provides Testsystem details. Only Admin can access this information.|
 | /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the response header and store user information on local DB.|
 | /api/v1/login/token|POST|name|Fake Login by name, sends back a valid token in Header and answer.|
