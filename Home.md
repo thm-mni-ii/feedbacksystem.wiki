@@ -485,16 +485,102 @@ upload URL which expects an Multipart File (field: `file` )|
 
 ````
 
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/testsystems|POST|id, name, description, supported_formats, machine_port, machine_ip|Only Admin can create a testsystem. `id` means a unique testsystem short name.|
+
+*Call:*
+
+````JavaScript
+{
+	"id": "sql2checker",
+	"name":"SQL Checker",
+	"description": "Provide Test system for ...",
+	"supported_formats": "SQL"
+}
+
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "testsystem_id": "sql2checker"
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/users/grant/moderator|POST|username|(Only) Admin can grant a registered user as moderator.|
+
+*Call:*
+
+````JavaScript
+{"username":"blastudent"}
+
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "grant": "MODERATOR",
+    "success": true
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/users/grant/admin|POST|username|(Only) Admin can grant a registered user as admin.|
+
+*Call:*
+
+````JavaScript
+{"username":"blastudent"}
+
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "grant": "ADMIN",
+    "success": true
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/users/revoke|POST|username|(Only) Admin can revoke a global role from a user. After revoking. User has global role = 16 (student). Please provide user's `username`.|
+
+*Call:*
+
+````JavaScript
+{"username":"blastudent"}
+
+````
+
+
+*Answer:*
+
+````JavaScript
+{
+    "revoke": true
+}
+
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id|PUT|name, description, standard_task_typ, course_semester, course_modul_id|update course information|
 
 
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/testsystems|POST|id, name, description, supported_formats, machine_port, machine_ip|Only Admin can create a testsystem. `id` means a unique testsystem short name.|
-| /api/v1/users/grant/moderator|POST|username|(Only) Admin can grant a registered user as moderator.|
-| /api/v1/users/grant/admin|POST|username|(Only) Admin can grant a registered user as admin.|
-| /api/v1/users/revoke|POST|username|(Only) Admin can revoke a global role from a user. After revoking. User has global role = 16 (student). Please provide user's `username`.|
-| /api/v1/courses/:id|PUT|name, description, standard_task_typ, course_semester, course_modul_id|update course information|
 | /api/v1/tasks/:id/|PUT|name, description, filename, test_type|update details for a task by task_id (`id`)|
 | /api/v1/testsystems/:id|PUT|name, description, supported_formats, machine_port, machine_ip|Only Admin  can update this information. At least one of the parameter is required.|
 | /api/v1/courses/:id|DELETE|_no parameter_|delete course, only if moderator or admin|
