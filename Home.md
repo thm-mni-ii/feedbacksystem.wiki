@@ -604,7 +604,7 @@ upload URL which expects an Multipart File (field: `file` )|
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/tasks/:id/|PUT|name, description, filename, test_type|update details for a task by task_id (`id`)|
+| /api/v1/tasks/:id/|PUT|name, description, filename, test_type, deadline, testsystem_id. These are optinal parameters, they can be empty. |update details for a task by task_id (`id`)|
 
 *Call:*
 
