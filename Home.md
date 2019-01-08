@@ -177,9 +177,52 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/submissions|GET|_no parameter_|user get all results of all courses of all tasks of all submissions|
+| /api/v1/courses/submissions|GET|_no parameter_|User get all results of all courses of all tasks of all submissions as a matrix (#135)|
+
 
 *Answer:*
+
+````JavaScript
+[
+    {
+        "course_description": "another dummy entry0",
+        "course_name": "COURSE110",
+        "tasks": [
+            {
+                "A1": {
+                    "passed_date": "",
+                    "task_name": "Task No 20181207_160048_UNITTEST",
+                    "passed": false,
+                    "deadline": "2018-12-02 01:00:00.0",
+                    "trials": 2,
+                    "task_id": "13"
+                }
+            },
+            {
+                "A2": {
+                    "passed_date": "2019-01-07 22:04:11",
+                    "task_name": "NAME",
+                    "passed": true,
+                    "deadline": null,
+                    "trials": 4,
+                    "task_id": "12"
+                }
+            }
+        ],
+        "course_modul_id": "null0",
+        "deadlines": [
+            "2018-12-02 01:00:00.0",
+            null
+        ],
+        "course_id": "110",
+        "course_semester": "null0"
+    }
+]
+
+````
+
+
+*Old:*
 
 ````JavaScript
 
