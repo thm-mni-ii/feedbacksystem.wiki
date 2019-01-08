@@ -22,6 +22,31 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:courseid/submissions/user/:userid/task/:taskid|GET|_no parameter_| Returns a detailed submission list of a student for one single task of one course. Only permitted for user.| 
+
+*Answer*
+
+````JavaScript
+[
+    {
+        "submit_date": "2019-01-07 11:35:46",
+        "exitcode": 0,
+        "result": "fault: token and md5 hash are not identical\n",
+        "submission_data": null,
+        "passed": 0,
+        "user_id": 76,
+        "result_date": "2019-01-07 11:36:15",
+        "filename": "Ohne Titel.txt",
+        "submission_id": "241"
+    }
+]
+````
+
+
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses|GET|_no parameter_|Gives all Courses one is assigned to. One can see his subscription and his courses with edit privileges.| 
 
 *Answer*
