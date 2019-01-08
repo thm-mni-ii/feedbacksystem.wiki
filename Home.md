@@ -22,6 +22,15 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:courseid/submission/users/zip?only_last_try=:boolean |GET|_no parameter_| Returns / Download a zip file of all submission all users of a course. Only docent / tutor can access this.  `only_last_try` can be empty and defines whether all submissions or only the last should be downloaded| 
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:courseid/submission/users/:userid/zip?only_last_try=:boolean |GET|_no parameter_| Returns / Download a zip file of all submission all a special users (given by `userid`) of a course. Only docent / tutor or user itself can access this. `only_last_try` can be empty and defines whether all submissions or only the last should be downloaded.|
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:courseid/submissions/user/:userid/task/:taskid|GET|_no parameter_| Returns a detailed submission list of a student for one single task of one course. Only permitted for user.| 
 
 *Answer*
