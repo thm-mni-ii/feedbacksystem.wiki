@@ -63,14 +63,21 @@ For almost request use a Bearer Token which returns in the `login` header.
 ````JavaScript
 [
     {
-        "course_description": "Der Kurs gehört dem Admin",
+        "course_description": "another dummy entry",
+        "course_tutor": [],
         "role_id": "4",
         "role_name": "docent",
-        "course_name": "Admin Kurse",
+        "course_name": "course no 42",
         "course_modul_id": null,
-        "course_id": 1,
+        "course_id": 4,
         "course_semester": null,
         "course_docent": [
+            {
+                "user_id": "53",
+                "prename": "Deleted User",
+                "surname": "Deleted User",
+                "email": ""
+            },
             {
                 "user_id": "54",
                 "prename": "prof",
@@ -116,6 +123,8 @@ For almost request use a Bearer Token which returns in the `login` header.
 [
     {
         "course_description": "another dummy entry",
+        "course_tutor": [],
+        "role_id": "4",
         "role_name": "docent",
         "course_name": "course no 42",
         "course_modul_id": null,
@@ -124,8 +133,8 @@ For almost request use a Bearer Token which returns in the `login` header.
         "course_docent": [
             {
                 "user_id": "53",
-                "prename": "bmnn57",
-                "surname": "",
+                "prename": "Deleted User",
+                "surname": "Deleted User",
                 "email": ""
             },
             {
