@@ -815,7 +815,7 @@ upload URL which expects an Multipart File (field: `file` )|
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/users|GET| after=NULL or DATE, before=NULL or DATE, sort=NULL or asc or desc|(Only) Admin can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
+| /api/v1/users|GET| after=NULL or DATE, before=NULL or DATE, sort=NULL or asc or desc|(Only) admin and moderator can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
 
 *Call:*
 
