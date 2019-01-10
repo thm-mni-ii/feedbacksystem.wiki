@@ -664,7 +664,7 @@ upload URL which expects an Multipart File (field: `file` )|
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:id|PUT|name, description, standard_task_typ, course_semester, course_modul_id|update course information|
+| /api/v1/courses/:id|PUT|name, description, standard_task_typ, course_semester, course_modul_id, personalised_submission|Update course information, you can also provide only one of these parameters.|
 
 
 *Call:*
@@ -681,7 +681,7 @@ upload URL which expects an Multipart File (field: `file` )|
 ````
 
 
-*Answer:*
+*Answer: `success` means if everything got changed.*
 
 ````JavaScript
 
