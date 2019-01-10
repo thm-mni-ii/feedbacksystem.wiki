@@ -461,7 +461,7 @@ CAS Login
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:id/grant/tutor|POST|username|a course docent can grand another user as tutor for this course|
+| /api/v1/courses/:id/grant/tutor|POST|userid|a course docent can grand another user as tutor for this course|
 
 *Answer:*
 
@@ -474,7 +474,7 @@ CAS Login
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:id/grant/docent|POST|username|admin can grand docent rights to an user for this course|
+| /api/v1/courses/:id/grant/docent|POST|userid|admin can grand docent rights to an user for this course|
 
 *Answer:*
 
@@ -486,7 +486,7 @@ CAS Login
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:id/deny/docent|POST|username|admin can revoke docent rights from an user for this course|
+| /api/v1/courses/:id/deny/docent|POST|userid|admin can revoke docent rights from an user for this course|
 
 *Answer:*
 
@@ -498,7 +498,7 @@ CAS Login
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:id/deny/tutor|POST|username|a course docent can revoke grands (deny) an existing tutor for this course|
+| /api/v1/courses/:id/deny/tutor|POST|userid|a course docent can revoke grands (deny) an existing tutor for this course|
 
 *Answer:*
 
