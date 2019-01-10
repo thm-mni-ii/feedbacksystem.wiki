@@ -409,7 +409,7 @@ CAS Login
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses|POST|name, description, standard_task_typ, course_semester, course_modul_id, anonymous|Create a course, if user is `admin`.|
+| /api/v1/courses|POST|name, description, standard_task_typ, course_semester, course_modul_id, personalised_submission|Create a course, if user is `admin`.|
 
 *Call*
 ````JavaScript
@@ -419,7 +419,7 @@ CAS Login
     "standard_task_typ": "SQL",
     "course_semester": "WS18/19",
     "course_modul_id": "CS2020",
-    "anonymous": false
+    "personalised_submission": false
 }
 
 ````
