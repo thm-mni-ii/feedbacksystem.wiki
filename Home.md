@@ -31,7 +31,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/courses/:courseid/submissions/user/:userid/task/:taskid|GET|_no parameter_| Returns a detailed submission list of a student for one single task of one course. Only permitted for user.| 
+| /api/v1/courses/:courseid/submissions/user/:userid/task/:taskid|GET|_no parameter_| Returns a detailed submission list of a student for one single task of one course. Only permitted for user himself, a docent of this course and admin / moderators.| 
 
 *Answer*
 
