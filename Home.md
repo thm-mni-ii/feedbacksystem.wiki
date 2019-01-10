@@ -611,16 +611,36 @@ upload URL which expects an Multipart File (field: `file` )|
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/users/grant/moderator|POST|username|(Only) Admin can grant a registered user as moderator.|
+| /api/v1/users/grant/:userid |POST|userid|(Only) Admin can grant a registered user as a moderator, admin or revoke him to "normal user", which is student. Provide `role` in body as shown in example: |
 
-*Call:*
+*Call (revoke to student):*
 
 ````JavaScript
-{"username":"blastudent"}
+{
+    "role": 16
+}
+
+*Call (grant to admin):*
+
+````JavaScript
+{
+    "role": 1
+}
+
+
+
+*Call (grant to moderator):*
+
+````JavaScript
+{
+    "role": 2
+}
+
+
 
 ````
 
-*Answer:*
+*Answer of a grant:*
 
 ````JavaScript
 {
@@ -630,47 +650,17 @@ upload URL which expects an Multipart File (field: `file` )|
 
 ````
 
-| URL           | Method  |Parameters                                 | _Description_  
-| ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/users/grant/admin|POST|username|(Only) Admin can grant a registered user as admin.|
-
-*Call:*
-
-````JavaScript
-{"username":"blastudent"}
-
-````
-
-*Answer:*
+*Answer of a revoke:*
 
 ````JavaScript
 {
-    "grant": "ADMIN",
+    "revoke": "STUDENT",
     "success": true
 }
 
 ````
 
-| URL           | Method  |Parameters                                 | _Description_  
-| ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/users/revoke|POST|username|(Only) Admin can revoke a global role from a user. After revoking. User has global role = 16 (student). Please provide user's `username`.|
 
-*Call:*
-
-````JavaScript
-{"username":"blastudent"}
-
-````
-
-
-*Answer:*
-
-````JavaScript
-{
-    "revoke": true
-}
-
-````
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
