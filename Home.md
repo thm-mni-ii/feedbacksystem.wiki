@@ -41,7 +41,7 @@ For almost request use a Bearer Token which returns in the `login` header.
         "submit_date": "2019-01-07 11:35:46",
         "exitcode": 0,
         "result": "fault: token and md5 hash are not identical\n",
-        "submission_data": null,
+        "submission_data": "01565468406540684065840",
         "passed": 0,
         "user_id": 76,
         "result_date": "2019-01-07 11:36:15",
@@ -68,9 +68,9 @@ For almost request use a Bearer Token which returns in the `login` header.
         "role_id": "4",
         "role_name": "docent",
         "course_name": "course no 42",
-        "course_modul_id": null,
+        "course_modul_id": "CSC123",
         "course_id": 4,
-        "course_semester": null,
+        "course_semester": "WS18/19",
         "course_docent": [
             {
                 "user_id": "53",
@@ -82,7 +82,7 @@ For almost request use a Bearer Token which returns in the `login` header.
                 "user_id": "54",
                 "prename": "prof",
                 "surname": "prof",
-                "email": null
+                "email": "prof@mni.thm.de"
             }
         ]
     }
@@ -127,21 +127,21 @@ For almost request use a Bearer Token which returns in the `login` header.
         "role_id": "4",
         "role_name": "docent",
         "course_name": "course no 42",
-        "course_modul_id": null,
+        "course_modul_id": "CS233",
         "course_id": 4,
-        "course_semester": null,
+        "course_semester": "SS19",
         "course_docent": [
             {
                 "user_id": "53",
                 "prename": "Deleted User",
                 "surname": "Deleted User",
-                "email": ""
+                "email": "user@mni.thm.de"
             },
             {
                 "user_id": "54",
                 "prename": "prof",
                 "surname": "prof",
-                "email": null
+                "email": "prof@mni.thm.de"
             }
         ]
     }
@@ -203,7 +203,7 @@ For almost request use a Bearer Token which returns in the `login` header.
                 }
             }
         ],
-        "prename": null
+        "prename": "Hans"
     },
     {
         "username": "blastudent",
@@ -251,7 +251,7 @@ For almost request use a Bearer Token which returns in the `login` header.
                 }
             }
         ],
-        "prename": null
+        "prename": "Hans"
     },
     {
         "username": "bmnn57",
@@ -335,19 +335,19 @@ For almost request use a Bearer Token which returns in the `login` header.
                     "passed_date": "2019-01-07 22:04:11",
                     "task_name": "NAME",
                     "passed": true,
-                    "deadline": null,
+                    "deadline": "2018-12-02 01:00:00.0",
                     "trials": 4,
                     "task_id": "12"
                 }
             }
         ],
-        "course_modul_id": "null0",
+        "course_modul_id": "CS10",
         "deadlines": [
             "2018-12-02 01:00:00.0",
-            null
+            "2018-12-14 01:00:00.0",
         ],
         "course_id": "110",
-        "course_semester": "null0"
+        "course_semester": "WS14/15"
     }
 ]
 
@@ -362,11 +362,11 @@ For almost request use a Bearer Token which returns in the `login` header.
     {
         "course_description": "Compielerbau SS18",
         "submit_date": 1543407947000,
-        "exitcode": null,
-        "result": null,
+        "exitcode": 2,
+        "result": "Error: Exitcode 2",
         "task_name": "NAME",
         "passed": 0,
-        "result_date": null,
+        "result_date": 1543407947000,
         "course_name": "Compilerbau",
         "course_id": 2,
         "task_id": 3,
@@ -388,14 +388,14 @@ For almost request use a Bearer Token which returns in the `login` header.
 [
     {
         "submit_date": "2018-11-12 09:58:59",
-        "exitcode": null,
+        "exitcode": 2,
         "result": "correct: token and md5 hash are identical",
-        "submission_data": null,
+        "submission_data": "fkdjsfoadhsioöhdsi",
         "task_name": "NAME",
         "passed": "0",
         "user_id": "53",
-        "result_date": null,
-        "filename": null,
+        "result_date": 1543407947000,
+        "filename": "myScript.sh",
         "course_id": "2",
         "task_id": "3",
         "submission_id": "39"
@@ -434,7 +434,7 @@ For almost request use a Bearer Token which returns in the `login` header.
     {
         "email": "",
         "username": "bmnn57",
-        "exitcode": null,
+        "exitcode": "0",
         "result": "correct: token and md5 hash are identical",
         "passed": "0",
         "surname": "",
@@ -445,7 +445,7 @@ For almost request use a Bearer Token which returns in the `login` header.
     {
         "email": "",
         "username": "bmnn57",
-        "exitcode": null,
+        "exitcode": "0",
         "result": "fault: token and md5 hash are not identical",
         "passed": "1",
         "surname": "",
@@ -671,7 +671,7 @@ upload URL which expects an Multipart File (field: `file` )|
     "success": "true",
     "taskid": "9",
     "submissionid": "250",
-    "upload_url": null
+    "upload_url": "https://localhost:8080/file/upload"
 }
 
 ````
@@ -944,12 +944,12 @@ https://localhost:8080/api/v1/users?before=2018-12-10&sort=desc
 ````JavaScript
 [
     {
-        "email": null,
+        "email": "docent@mni.thm.de",
         "username": "docent",
-        "surname": null,
+        "surname": "Meier",
         "role_id": 8,
         "user_id": 58,
-        "prename": null,
+        "prename": "Hans",
         "last_login": 1543942149000
     },
     {
