@@ -158,34 +158,148 @@ For almost request use a Bearer Token which returns in the `login` header.
 ````JavaScript
 [
     {
-        "submissions": [
+        "username": "test-user",
+        "passed": 0,
+        "surname": "Muster",
+        "tasks": [
             {
-                "email": "",
-                "username": "bmnn57",
-                "exitcode": null,
-                "result": "correct: token and md5 hash are identical",
-                "passed": "0",
-                "surname": "",
-                "user_id": "53",
-                "prename": "bmnn57",
-                "submission_id": "39"
+                "A1": {
+                    "task_name": "Aufgbe9",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
             },
             {
-                "email": null,
-                "username": "test-user",
-                "exitcode": null,
-                "result": "fault: token and md5 hash are not identical\n",
-                "passed": "1",
-                "surname": null,
-                "user_id": "76",
-                "prename": null,
-                "submission_id": "242"
+                "A2": {
+                    "task_name": "Aufgbe8",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A3": {
+                    "task_name": "Aufgbe7",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A4": {
+                    "task_name": "Aufgbe4",
+                    "trials": 1,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A5": {
+                    "task_name": "NAME",
+                    "trials": 37,
+                    "passed": false,
+                    "passed_date": ""
+                }
             }
         ],
-        "course_description": "Compielerbau SS18",
-        "creator": "1",
-        "course_name": "Compilerbau",
-        "course_id": "2"
+        "prename": null
+    },
+    {
+        "username": "blastudent",
+        "passed": 0,
+        "surname": "Muster",
+        "tasks": [
+            {
+                "A1": {
+                    "task_name": "Aufgbe9",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A2": {
+                    "task_name": "Aufgbe8",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A3": {
+                    "task_name": "Aufgbe7",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A4": {
+                    "task_name": "Aufgbe4",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A5": {
+                    "task_name": "NAME",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            }
+        ],
+        "prename": null
+    },
+    {
+        "username": "bmnn57",
+        "passed": 2,
+        "surname": "",
+        "tasks": [
+            {
+                "A1": {
+                    "task_name": "Aufgbe9",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A2": {
+                    "task_name": "Aufgbe8",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A3": {
+                    "task_name": "Aufgbe7",
+                    "trials": 0,
+                    "passed": false,
+                    "passed_date": ""
+                }
+            },
+            {
+                "A4": {
+                    "task_name": "Aufgbe4",
+                    "trials": 0,
+                    "passed": true,
+                    "passed_date": "2018-12-07 08:28:58"
+                }
+            },
+            {
+                "A5": {
+                    "task_name": "NAME",
+                    "trials": 19,
+                    "passed": true,
+                    "passed_date": "2018-11-12 09:58:59"
+                }
+            }
+        ],
+        "prename": "bmnn57"
     }
 ]
 
