@@ -20,6 +20,72 @@ _Hint: Parameters are body parameters_
 
 For almost request use a Bearer Token which returns in the `login` header.
 
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/settings/privacy/show |PUT|enable| Only permitted for Admin, he can switch on or off to show a privacy message on first login to feedbacksystem. If true, everyone has to accept this message otherwise he can not login and no data are saved.| 
+
+*Call*
+````JavaScript
+{
+	"enable": false
+}
+````
+*Answer*
+
+````JavaScript
+{
+    "update": true
+}
+````
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/settings/privacy/show |GET|_no parameter_| Only permitted for Admin, he can get the current setting information if a initial privacy message will be shown or not.| 
+
+*Answer*
+
+````JavaScript
+{
+    "show": true
+}
+````
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/settings/privacy/text |PUT| which (one of `privacy_text ` or `impressum_text`) , content (is a string)| Only permitted for Admin, he can set the current privacy text, simple a string, should be Markdown in future (is also just string)| 
+
+
+*Call*
+````JavaScript
+{
+	"which": "privacy_text",
+	"content":"T-bone ground round sausage, salami ex nostrud proident frankfurter id flank dolore pork chop.  Bresaola jowl id cupim pariatur. "
+}
+````
+*Answer*
+
+````JavaScript
+{
+    "update": true
+}
+````
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/settings/privacy/text |GET| which (one of `privacy_text ` or `impressum_text`) as URI parameter|Everyone can access this privacy texts, the answer is a simple string| 
+
+*Call*
+http://localhost:8080/api/v1/settings/privacy/text?which=impressum_text
+
+*Answer*
+```
+Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo porchetta.  Tri-tip ut excepteur officia, ball tip consectetur pariatur fatback tenderloin venison ex flank exercitation kevin occaecat.  Capicola in cillum, salami hamburger picanha sirloin sint aute aliqua doner porchetta deserunt fugiat.  Labore sirloin ut adipisicing occaecat, sausage do ea ad non picanha.
+```
+
+
+
+
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:courseid/submission/users/zip?only_last_try=:boolean |GET|_no parameter_| Returns / Download a zip file of all submission all users of a course. Only docent / tutor can access this.  `only_last_try` can be empty and defines whether all submissions or only the last should be downloaded| 
@@ -497,7 +563,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the 
+| /api/v1/login|POST|username, password|Perform CAS Login, answers with true or false and sends a JWT in the Header. Also return if a user must accept the privacy policy, (look at example answer below) if he muss accept it, he get some "resend_data" information, just send the content of this resend to the "accept" route (will be specified below)|
 
 ````JavaScript
 <html>
@@ -505,6 +571,52 @@ CAS Login
 </html>
 
 ````
+
+*Answer if NO policy must be accepted:*
+
+````JavaScript
+{
+    "login_result": true,
+    "show_privacy": false
+}
+````
+
+*Answer IF a policy must be accepted:*
+
+````JavaScript
+{
+    "login_result": true,
+    "show_privacy": true,
+    "resend_data": {
+        "username": "bmnn57"
+    }
+}
+````
+
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/users/accept/privacy|POST|username|User will be created by accepting the policy and result if login was successfully. Also a Bearer Token is set inside the header|
+
+*Call: (Hint, simply send everything from `resend_data` receiving from /api/v1/login*
+
+````JavaScript
+{
+        "username": "bmnn57"
+}
+````
+
+*Answer:*
+
+````JavaScript
+{
+    "login_result": true,
+    "show_privacy": false
+}
+````
+
+
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
