@@ -135,7 +135,7 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
                 "user_id": "53",
                 "prename": "Max",
                 "surname": "Supercrack",
-                "email": ""
+                "email": "max@mni.thm.de"
             }
         ],
         "role_id": "4",
@@ -147,9 +147,9 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
         "course_docent": [
             {
                 "user_id": "53",
-                "prename": "Deleted User",
-                "surname": "Deleted User",
-                "email": ""
+                "prename": "John",
+                "surname": "Hacker",
+                "email": "john@mni.thm.de"
             },
             {
                 "user_id": "54",
@@ -178,7 +178,7 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
             "course_id": "2",
             "task_id": "3",
             "task_name": "NAME",
-            "task_description": "Anotzher desc"
+            "task_description": "Another desc"
         }
     ],
     "course_id": "2"
@@ -196,7 +196,14 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
 [
     {
         "course_description": "another dummy entry",
-        "course_tutor": [],
+        "course_tutor": [
+            {
+                "user_id": "53",
+                "prename": "Max",
+                "surname": "Supercrack",
+                "email": "max@mni.thm.de"
+            }
+        ],
         "role_id": "4",
         "role_name": "docent",
         "course_name": "course no 42",
@@ -206,9 +213,9 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
         "course_docent": [
             {
                 "user_id": "53",
-                "prename": "Deleted User",
-                "surname": "Deleted User",
-                "email": "user@mni.thm.de"
+                "prename": "Sam",
+                "surname": "Noname",
+                "email": "sam@mni.thm.de"
             },
             {
                 "user_id": "54",
