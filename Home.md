@@ -293,41 +293,41 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
             {
                 "A1": {
                     "task_name": "Aufgbe9",
-                    "trials": 0,
+                    "trials": 0, /* He has not tried*/
                     "passed": false,
-                    "passed_date": ""
+                    "passed_date": null
                 }
             },
             {
                 "A2": {
                     "task_name": "Aufgbe8",
-                    "trials": 0,
-                    "passed": false,
-                    "passed_date": ""
+                    "trials": 1,
+                    "passed": true,
+                    "passed_date": "2019-01-13 16:58:17"
                 }
             },
             {
                 "A3": {
                     "task_name": "Aufgbe7",
-                    "trials": 0,
+                    "trials": 34,
                     "passed": false,
-                    "passed_date": ""
+                    "passed_date": null /* nothing passed yet*/
                 }
             },
             {
                 "A4": {
                     "task_name": "Aufgbe4",
-                    "trials": 0,
-                    "passed": false,
-                    "passed_date": ""
+                    "trials": 3,
+                    "passed": true,
+                    "passed_date": "2019-01-13 16:58:17"
                 }
             },
             {
                 "A5": {
                     "task_name": "NAME",
-                    "trials": 0,
+                    "trials": 50,
                     "passed": false,
-                    "passed_date": ""
+                    "passed_date": null
                 }
             }
         ],
@@ -341,31 +341,31 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
             {
                 "A1": {
                     "task_name": "Aufgbe9",
-                    "trials": 0,
-                    "passed": false,
-                    "passed_date": ""
+                    "trials": 1,
+                    "passed": true,
+                    "passed_date": "2019-01-13 16:58:17"
                 }
             },
             {
                 "A2": {
                     "task_name": "Aufgbe8",
-                    "trials": 0,
-                    "passed": false,
-                    "passed_date": ""
+                    "trials": 1,
+                    "passed": true,
+                    "passed_date": "2019-01-13 16:58:17"
                 }
             },
             {
                 "A3": {
                     "task_name": "Aufgbe7",
-                    "trials": 0,
-                    "passed": false,
-                    "passed_date": ""
+                    "trials": 3,
+                    "passed": true,
+                    "passed_date": "2019-01-13 16:58:17"
                 }
             },
             {
                 "A4": {
                     "task_name": "Aufgbe4",
-                    "trials": 0,
+                    "trials": 1,
                     "passed": true,
                     "passed_date": "2018-12-07 08:28:58"
                 }
