@@ -35,7 +35,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 ````JavaScript
 {
-    "update": true
+    "success": true
 }
 ````
 | URL           | Method  |Parameters                                 | _Description_  
@@ -66,7 +66,7 @@ For almost request use a Bearer Token which returns in the `login` header.
 
 ````JavaScript
 {
-    "update": true
+    "success": true
 }
 ````
 
@@ -1023,7 +1023,7 @@ upload URL which expects an Multipart File (field: `file` )|
 
 ````JavaScript
 {
-    "deletion": true
+    "success": true
 }
 ````
 
@@ -1049,13 +1049,13 @@ upload URL which expects an Multipart File (field: `file` )|
 
 ````JavaScript
 {
-    "batch_delete": false
+    "success": false
 }
 ````
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
-| /api/v1/users|GET| after=NULL or DATE, before=NULL or DATE, sort=NULL or asc or desc|(Only) admin and moderator can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
+| /api/v1/users|GET| after=NULL or DATE, before=NULL or DATE, sort=NULL or asc or desc|Admin and docent and moderator can get all registered users. This parameters are URL Parameters. No parameter is required, a parameter works as a filter.|
 
 *Call:*
 
