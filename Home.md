@@ -130,7 +130,14 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
 [
     {
         "course_description": "another dummy entry",
-        "course_tutor": [],
+        "course_tutor": [
+            {
+                "user_id": "53",
+                "prename": "Max",
+                "surname": "Supercrack",
+                "email": ""
+            }
+        ],
         "role_id": "4",
         "role_name": "docent",
         "course_name": "course no 42",
@@ -152,7 +159,7 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
             }
         ]
     }
-]   
+] 
 ````
 
 | URL           | Method  |Parameters                                 | _Description_  
