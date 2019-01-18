@@ -2,6 +2,53 @@ Welcome to the submissioncheck wiki!
 
 # Kafka Communication
 
+**WARNING: New routes but not approved**
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/login |POST|username, password|Log yourself in with CAS username and password, but using LDAP (not yet finish but working.| 
+
+Example CALL
+````JavaScript
+{
+	"username":"abc123",
+	"password":"superPW"
+}
+
+````
+
+Example Answer (JWT in Header!)
+````JavaScript
+{
+	"success":true
+}
+
+````
+
+
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/login/privacy/check |POST|username|Check if user muss accept privacy policy!| 
+
+Example CALL
+````JavaScript
+{
+	"username":"abc123",
+}
+
+````
+
+Example ANSWER
+````JavaScript
+{
+	"success":false (musst accept policy)
+}
+
+````
+
+
+
 From a submission the SecretTokenChecker gets an extra field via Kafka called `submit_typ`. which can be `file` or `data`. Example
 ````JavaScript
 {
@@ -19,7 +66,6 @@ From a submission the SecretTokenChecker gets an extra field via Kafka called `s
 _Hint: Parameters are body parameters_
 
 For almost request use a Bearer Token which returns in the `login` header.
-
 
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
