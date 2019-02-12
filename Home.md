@@ -529,6 +529,28 @@ Dolor do pastrami prosciutto spare ribs sunt dolore pariatur beef ribs buffalo p
 ]
 ````
 
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/tasks/:id/info|GET|_no parameter_|for a given task_id (`id`) the information about test file acceptance is returned|
+
+*Answer:*
+
+````JavaScript
+{
+    "test_file_accept": false /*this can be null if NO test has been run yet*/, 
+    "test_file_accept_error": "Dummy message",
+    "testsystem_id": "secrettokenchecker",
+    "task_name": "Aufgbe4",
+    "deadline": 1549986878000,
+    "test_file_name": "bash.sh",
+    "course_id": "2",
+    "task_id": 4,
+    "task_description": "USW"
+}
+````
+
+
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/tasks/:id/|GET|_no parameter_|get task details for a given task_id (`id`)|
