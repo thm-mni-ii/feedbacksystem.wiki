@@ -680,7 +680,7 @@ CAS Login
 | /api/v1/users|POST|username, role_id, prename, surname, email|Create a guest user, only admin can do this|
 
 
-*Call
+*Call*
 
 ````JavaScript
 
