@@ -675,6 +675,31 @@ CAS Login
 }
 ````
 
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/users|POST|username, role_id, prename, surname, email|Create a guest user, only admin can do this|
+
+
+*Call
+
+````JavaScript
+
+{
+	"role_id":16,
+	"prename": "X",
+	"surname": "Men",
+	"password":"sicher",
+	"email":"epost@thm.de",
+	"username":"x-men"
+}
+````
+*Answer:*
+
+````JavaScript
+{
+    "success": true,
+}
+````
 
 
 | URL           | Method  |Parameters                                 | _Description_  
