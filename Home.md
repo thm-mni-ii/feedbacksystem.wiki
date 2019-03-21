@@ -805,6 +805,7 @@ CAS Login
 ````
 
 
+
 | URL           | Method  |Parameters                                 | _Description_  
 | ------------- |:-------:| ----------------------------------------- | ---------------|
 | /api/v1/courses/:id/grant/docent|POST|userid|admin can grand docent rights to an user for this course|
@@ -1184,3 +1185,24 @@ https://localhost:8080/api/v1/users?before=2018-12-10&sort=desc
 
 ````
 
+
+| URL           | Method  |Parameters                                 | _Description_  
+| ------------- |:-------:| ----------------------------------------- | ---------------|
+| /api/v1/courses/:id/visibility|POST|userid|permitted user can set a visibility flagg for a course|
+
+*Call*:
+````JavaScript
+{
+    "typ": "HIDDEN"
+}
+````
+
+
+
+*Answer:*
+
+````JavaScript
+{
+    "success": true
+}
+````
