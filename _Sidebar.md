@@ -1,6 +1,6 @@
 * Allgemein
 * Features
-* Benutzeranleitung
+* [[Benutzeranleitung|benutzeranleitung]]
 * Installation
 * Für Entwickler
   * Struktur des Systems
