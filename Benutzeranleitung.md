@@ -24,6 +24,7 @@ Um die registrierten Benutzer zu verwalten, klicken wir auf den Reiter "Benutzer
 ![alt text](images/wiki_admin_sidebar_user.png "Admin Sidebar User")
 
 
+
 ### **Wichtig:** <span style="color:red"> Bitte die beiden Schritte in angegebener Reihenfolge durchführen, sonst könnte man sich leicht vom System ausschließen.</span>
 
 Die Benutzervewaltung für ein frisch installiertes System enthält einen Benutzer.
@@ -51,7 +52,7 @@ Das Löschen bestätigen wir.
 
 Jetzt ist unser System abgesichert und es kann mit dem nächsten Abschnitt weitergehen.
 
-**Info:**  Weitere Benutzer (normale Benutzer aber auch Moderaotren= können über oben beschriebenen Vorgang ebenso angelegt werden. In der Praxis wird das aber einfacher gelöst, siehe dazu Abschnitt [Neue Benutzerregistration][].
+**Info:**  Weitere Benutzer (normale Benutzer aber auch Moderaotren= können über oben beschriebenen Vorgang ebenso angelegt werden. In der Praxis wird das aber einfacher gelöst, siehe dazu Abschnitt [Benutzerregistration](#Neue-Benutzerregistration).
 
 ## Struktur der Benutzerverwaltung
 
@@ -69,8 +70,106 @@ Der *Moderator* ist dazu da, falls das System im großen Stil genutzt wird, dass
 
 ## Kurs erstellen
 
+Zunächt als Admin oder Moderator in das Feedbacksystem einloggen.
+
+In der Sidebar auf `Kurs erstellen` klicken.
+
+![alt text](images/wiki_admin_sidebar.png "Admin Sidebar")
+
+Für die Kurserstellung werden nur Metadaten benötigt, was der Inhalt des Kurses ist usw. 
+
+Das folgende Formular muss Schritt für Schritt ausgefüllt werden.
+
+![alt text](images/wiki_mod_create_course.png "Kurserstellung")
+
+Im folgenden gehen wir ein Beispiel durch um die einzelnen Felder besser zu veranschaulichen. Wir möchten einen Kurs erstellen, wo es um Datenbanken geht.
+
+Wir gehen nun jeden Schritt im Detail durch, bei Bedarf können Schritte gerne übersprungen werden.
+
+1. Den Namen des Kurses (bspw aus dem Modulhandbuch)
+![alt text](images/wiki_mod_ccourse_name.png "Kurserstellung Name")
+
+1. Beschreibung des Kurses, es kann Markdown verwendet werden
+![alt text](images/wiki_mod_ccourse_desc.png "Kurserstellung Beschreibung")
+
+1. Nun wird hinterlegt, welches Testsystem als Standart gesetzt werden soll. Die Testsysteme können jeweils nur bestimmte Aufgaben testen. In dem Fall geht es um Datenbanken und SQL, daher wählen wir den `SQL Checker`.
+![alt text](images/wiki_mod_ccourse_checker2.png "Kurserstellung Checker") <!--![alt text](images/wiki_mod_ccourse_checker1.png "Kurserstellung Checker")-->
+
+1. Folgende drei Felder sind optional, es geht um das Semster, Modul-ID und wann ein Modul wieder abgelaufen ist, sprich ungültig wird. Mit Klick auf weiter kann dies dann übersprungen werden.
+![alt text](images/wiki_mod_ccourse_jump.png "Kurserstellung Überspringen") 
+
+
+1. Datenschutzrechtlich wird nun festgelegt, ob Abgaben auch nach Beenden des Kurses noch aufbewart werden dürften. Dies wird so abgefragt, dass Studenten personenbezogen Daten aus ihren Abgaben entfernen sollen. Das ist die standartmäßige Einstellung.
+![alt text](images/wiki_mod_ccourse_persdata.png "Kurserstellung Personenbezogene Daten").
+
+1. Beim Erstellen vom Kurs kann schon gleich angegeben werden, welche Benutzer welche Berechtigun haben (Dozenten- und Tutorenrechte).
+![alt text](images/wiki_mod_ccourse_docenttutor.png "Kurserstellung Dozenten Tutoren") 
+
+1. Zum Schluss können die angegeben Eingaben noch überprüft und bstätigt werden.
+![alt text](images/wiki_mod_ccourse_finalize.png "Kurserstellung Abschluss") 
+
+1. Das *Feedbacksystem* leitet direkt zu dem neu erstellen Kurs weiter. 
+![alt text](images/wiki_mod_ccourse_redirect.png "Kurserstellung Weiterleitung") 
+
+## Kurs bearbeiten
+
+Ein Kurs kann über die obere Menüleiste von den berechtigten Benutzern bearbeitet werden. Klickt man dort auf den Stift, so öffnet sich ein Modalfenster welches die selben Einstellungsmöglichkeiten bietet, wie eben beim Anlegen eines Kurses.
+
+![alt text](images/wiki_mod_editcourse_leiste.png "Kurserstellung Bearbeiten") 
+
+Das Modalfenster bietet somit alle Einstellungsmöglichkeiten.
+
+![alt text](images/wiki_mod_editcourse_modal.png "Kurserstellung Bearbeiten") 
+
+
+## Aufgaben erstellen
+
+Nach erfolgreichem Anlegenen eines Kurses sollen nun Aufgaben angelegt werden. 
+
+Dies wollen wir nun auch Anhand von Beispielen demonstrieren.
+
+Um eine - egal welche - Aufgabe anzulegen, klickt man auf das Plus in der oberen Menüleiste eines Kurses.
+
+![alt text](images/wiki_doc_c-task_add.png "Aufgaben hinzufügen") 
+
+Bevor man eine Aufgabe anlegen will sllte man sich im Klaren sein, wie und was getesten werden soll. Die Möglichkeiten hängen natürlich von den Checkern ab, die in diesem System vorhanden sind.
+
+Die Checker funktionieren von außen nach einem gleichen Schema, intern werden Abgaben ganz unterschiedlich verarbeitet, was zum Anfang etwas verwirrend sein kann.
+
+Um eine Aufgabe anzulegen benötigt man für den Checker / Testsystem (die Begriffe werden äquivalent benutzt) mindestens eine Testdatei, gegen die der Checker testen kann. Wie so eine Testdatei aussehen muss ist, wie beschrieben, ganz unterschiedlich und wird in den Beispielen genauer verdeutlicht.
+
+Es gibt außerdem die Möglichkeit verschiedene Checker miteinander zu verknüpfen. Das geht nur soweit wie das auch Sinn ergibt. 
+
+
+### Aufgaben anlegen - SQL Abgaben (Tests auf realer DB)
+In unserem ersten Beispiel wollen wir nun eine SQL Aufgabe erstellen. Der zugehörige SQL Checker erwartet zwei Testdateien.
+
+Da Studenten SQL Queries abgeben, muss natürlich defineirt sein, wie die Datenbank aussieht, auf der die Queries ausgeführt werden.
+
+### Aufgaben anlegen - Gitlab Abgaben
+
+### Aufgaben anlegen - Text Abgaben (Tests durch Skripts)
+
+## Aufgaben bearbeiten
+
+## Dozent Dashboard Benutzerabgaben
+
 
 
 ## Neue Benutzerregistration
 
 Erklären das Einloggen über LDAP / CAS und dann man kann ändenr die ROLLEN
+
+
+## Benutzer kann Kurse suchen / beitreten
+Möglichkeit Kurse password zu schützen als Feature zu erweitern.
+Benutzer muss somit erst beitreten um Daten zu sehen
+
+## Kurs importieren / exportieren
+
+## Admin Checker hinzufügen ber GUI (Name, ID)
+
+
+## Kurs Parameter
+
+## Aufgabenstellung vom Testsystem generieren lassen
