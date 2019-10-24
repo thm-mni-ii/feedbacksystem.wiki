@@ -1,4 +1,4 @@
-* Allgemein
+* [[Allgemein|home]]
 * Features
 * [[Benutzeranleitung|benutzeranleitung]]
 * Installation
