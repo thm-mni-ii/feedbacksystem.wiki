@@ -1,0 +1,13 @@
+## Features
+
+- Live Kafka Reloader - Testsystems können live hinzugefügt werden, insofern diese laufen
+- integrierte Benutzerverwaltung
+- Benutzerverwaltung kann an CAS / LDAP angebunden werden
+- Rollensystem: Admin, Moderator, Student; Kursspezifisch: Dozent, Tutor
+- Kurs Parameter (Benutzerspezifische Daten können an Testsysteme geschickt werden)
+- Dashboard aller Abgaben pro Kurs
+- Kurse anlegen / verwalten
+- Aufgaben anlegen / verwalten
+- Testsysteme kommunizieren über einen Message Broker (Kafka)
+- System läuft mittels Docker
+- Nützliche Testsysteme werden schon mitgeliefert: Git-Checker, SQL-Checker, Skript-Checker (Bash, PHP), Node Checker (Mocha Tests)
