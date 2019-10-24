@@ -1,8 +1,8 @@
 * [[Allgemein|home]]
-* Features
+* [[Features|features]]
 * [[Benutzeranleitung|benutzeranleitung]]
-* Installation
-* Für Entwickler
+* [[Installation|installation]]
+* [[Für Entwickler|developer]] 
   * Struktur des Systems
   * Neuen Checker erstellen
   * Änderung deployen
