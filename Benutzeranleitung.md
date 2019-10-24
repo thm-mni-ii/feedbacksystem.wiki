@@ -5,4 +5,5 @@ In dieser Dokumentation wird als Beispiel das laufende *Feedbacksystem* unter ht
 
 ## Erstmaliges Einloggen für Admin
 
-Das Initialpassword für den Benutzer **admin** lautet: **AWObcEyYi6SZaYKU9daTgKt**. Das muss als erstes angepasst werden. Dazu die Webseite öffnen (https://feedback.mni.thm.de)
+Das Initialpassword für den Benutzer **admin** lautet: **AWObcEyYi6SZaYKU9daTgKt**. Das muss als erstes angepasst werden. Dazu die Webseite öffnen (https://feedback.mni.thm.de) und die Logindaten eingeben.
+
