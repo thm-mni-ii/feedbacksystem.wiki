@@ -141,36 +141,224 @@ Um eine Aufgabe anzulegen benötigt man für den Checker / Testsystem (die Begri
 
 Es gibt außerdem die Möglichkeit verschiedene Checker miteinander zu verknüpfen. Das geht nur soweit wie das auch Sinn ergibt. 
 
+Hier sehen wir nun die Eingabemaske, um eine neue Aufgabe zu erstellen. Zunächst gibt man einen Namen und eine Aufgabenbeschreibung ein.
+
+![alt text](images/wiki_doc_c-task_modal.png "Aufgaben hinzufügen") 
+
+Scrollt man in dem Modalfenser weiter nach unten gibt es die Möglichkeit eine Deadline für die Abgabe anzugeben.
+
+Der Schritt davor, welcher "Lade Aufgabenstellung vom Testsystem" heißt bedeutet, dass man dem Testsystem hinterlegen kann, dass dieses Aufgaben abhängig vom angemeldeten Studenten generiert. Ist dies aktiviert, muss man natürlich auch dem Testsystem mitteilen wie das geschehen kann. 
+
+**Tatsächlich hat aktuell nur der `Secrettoken Checker` dieses Feature implementiert. Bei allen anderen System passiert einfach nichts.**
+
+![alt text](images/wiki_doc_c-task_modal2.png "Aufgaben hinzufügen") 
+
+Wie man nun den Checker an sich konfiguriert, wird nun anhand von Beispielen erklärt.
+
+Nach jedem Erstellen einer Aufgabe, gibt das jeweilige Testsystem ein Feedback, ob die abgegeben Testdateien korrekt waren, falls es Fehler gab, werden diese auch mitgeteilt. Die Antowrt kann schon ein paar Sekunden auf sich warten lassen.
+
+![An image](images/wiki_doc_c-task_feedb_ok.png)
 
 ### Aufgaben anlegen - SQL Abgaben (Tests auf realer DB)
 In unserem ersten Beispiel wollen wir nun eine SQL Aufgabe erstellen. Der zugehörige SQL Checker erwartet zwei Testdateien.
 
-Da Studenten SQL Queries abgeben, muss natürlich defineirt sein, wie die Datenbank aussieht, auf der die Queries ausgeführt werden.
+Da Studenten SQL Queries abgeben, muss natürlich definiert sein, wie die Datenbank aussieht, auf der die Queries ausgeführt werden. Dafür ist die Datei `db.sql` gedacht. Diese enthält also eine exportierte Datenbank.
+
+Dann muss auch noch angegeben werden welches Query richtig ist und evt auch noch falsche Queries, die dem Studenten Hinweise geben darauf, was er falsch gemacht hat. Dies wird in `section.json` angegeben.
+
+Ein Beispiel ist hier angehängt: [sql-example.zip](examples/sql-example.zip).
+
+Nun kann man über das Textfeld Queries abschicken. Ein richtiges Query in unserem Beispiel wäre 
+```SQL
+select mitarbeiter.Name, mitarbeiter.PNr from mitarbeiter join abteilung on mitarbeiter.ANr = abteilung.ANr where abteilung.AName = 'Vertrieb' order by mitarbeiter.Name asc, mitarbeiter.PNr asc;
+```
+
+![alt text](images/wiki_doc_c-task_sql-submit.png "Aufgaben abgeben") 
+
+Als Antwort erhält man nun:
+
+![alt text](images/wiki_doc_c-task_sql-feedb.png "Aufgaben abgeben - Resultat") 
 
 ### Aufgaben anlegen - Gitlab Abgaben
 
-### Aufgaben anlegen - Text Abgaben (Tests durch Skripts)
+Möchte man Studenten ermöglichen, dass diese gitlab Repos abgeben und diese Repos dann entsprechend vom Testsystem verarbeitet werden, dann ist der GIT Checker dafür geeignet.
+
+Dieser wird auch gerne in Kombination mit anderen Testsystemen verwendet. Daher wird in diesem Beispiel gleich auch noch der Secrettoken Checker nachgeschaltet.
+
+Um den GIT Checker zu konfigurieren, wird mindestens die `structurecheck` benötigt (Syntax wie .gitignore Datei), da das  Testsystem auch noch testet ob gewisse Daten vorhanden sind oder auch explizit nicht vorhanden sind (Bspw `.idea` Ordner).
+
+Die Datei sueht so aus:
+````
+.gitignore
+README.md
+!.idea 
+````
+
+
+Nun kann man den GIT Checker auch optional mit der Datei `config.json` konfigurieren, damit er einen API Zugriff auf GITLab bekommt. Das Feld `docents` wird benötigt, wenn der GIT Checker auch noch überprüfen soll, dass gewünschte Personen Zugriff auf das Repo haben.
+
+Diese Datei sieht so aus:
+````JSON
+{
+    "base_url": "https://git.thm.de/api/v4/projects/",
+    "API_TOKEN": "Abxxxxxxxxxxxxxx",
+    //"docents": ["User Name"] (optinal)
+}
+````
+
+
+Ein Beispiel für die GIT Checker Konfiguration: [git-example.zip](examples/git-example.zip).
+
+Nun ist ein Clonen von Git nicht sehr spannend, man möchte evt noch ein Skript auf eine gewisse des runtergeladenen Ordner laufen lassen. Das ist auch möglich, man muss dazu in der Aufgabe ein weiteres Testsystem definieren. Die Reihenfolge spielt eine wichtige Rolle, da jedes weitere Testsystem immer schon Daten vom vorheigen erwartet.
+
+Der Secrettoken Checker übergibt dem Testskript immer den Pfad zu der Studentenabgabe. Es wird also erwartet, dass sich in dem Repository eine Datei `submission.txt` im root Verzeichnis befindet. (*Nimmt man den Ordnernamen dieser Datei hat man Zugriff auf das ganze Repo*).
+
+Die Konfiguration für den `Secrettoken Checker` ist identisch, ob man direkt Abgaben einspielt oder diese von einem GIT Repo lädt.
+
+Der `Secrettoken Checker` kann aktuell `php` und `bash` Dateien verarbeiten. Der Checker benötigt ein `scriptfile` welches vom Checker mit drei Argumenten versorgt wird. Weiter kann dem `Secrettoken Checker` noch ein `testfile` mitgegeben werden, indem noch weitere Parameter o.ä. gespeichert sind. Im folgenden ist ein mögliches Testskript dargestellt um einfach zu erklären, was sich in welcher Variable befindet.
+
+Dem Testsystem wird immer eine Abgabedatei bereitgestellt, auch wenn der Benutzer das Testfeld genutzt hat. Wichtig ist auch, dass der Exitcode angibt, ob die Abgabe korrekt war oder nicht. Exitcode 0 meint korrekt, ansonsten war es falsch. Alles was das Skript an Output generiert wird an das Frontend weitergeleitet.
+
+
+````bash
+usershortname=$1 # CAS ID, i.e. abxx00
+userinputfile=$2 # Pfad zu der abgegebenen Datei
+infoflag=$3 # falls mit 'info' gesetzt, wird erwartet, dass eine Aufgabenstellung generiert wird.
+
+# globale Variable
+$TESTFILE_PATH # Pfad zu testfile
+content=$(cat $2) # Lades des Inhalts der Datei
+token=$(echo -n $content | tr '[:upper:]' '[:lower:]') # parsen des Inhalts
+
+md5name=$(echo -n ${usershortname} | md5sum | awk '{print $1}') # Berechnen was die Lösung gewesen wäre
+
+# generiere eine Aufgabenstellung, falls das gefordert wird
+if [ "$infoflag" == "info" ]
+then
+    echo "Das ist eine Beispielaufgabe"
+else
+    if [ "$token" == "$md5name" ]  # Nun kann man testen ob die Abgabe richtig war und evt Erfolgsmeldungen und Fehlermeldungen senden
+    then
+        echo "correct: token and md5 hash are identical"
+        exit 0
+    else
+        echo "fault: token and md5 hash are not identical"
+      exit 1 
+    fi
+fi
+
+````
+
+Wir legen nun also eine Aufgabe an, wo es zwei Testsysteme gibt. Ein weiteres Testsystem wird mit Klick auf `Weiteres Testystem hinzufügen` hinzugefügt.
+
+![alt text](images/wiki_doc_c-task_twochecker.png "Aufgaben - zwei Testsysteme") 
+
+Wie im Bild zusehen laden wir alle Testkonfigurationen hoch und klicken dann auf speichern.
+
+Nun geben wir ein Git Repo an, welches so eine "submission.txt" Datei besitzt. 
+
+![alt text](images/wiki_doc_ctask_2c_submit.png "Abgabe - zwei Testsysteme") 
+
+Wir sehen nun, die Antwort ist je nach Testsytem augeteilt und kann leicht eingesehen werden. Bestanden ist natürlich nur, wenn alles bestanden wurde.
+
+![alt text](images/wiki_doc_ctask_2c_fed1.png "Feedback - zwei Testsysteme") 
+
+![alt text](images/wiki_doc_ctask_2c_fed2.png "Feedback - zwei Testsysteme") 
+
 
 ## Aufgaben bearbeiten
 
+Mit Klick auf Bearbeitet öffnet sich auch hier ein Modalfenster.
+
+![alt text](images/wiki_doc_edit_task.png "Aufgaben bearbeiten") 
+
+Dort kann man dann zuvor gemacht Fehler korrigieren :), die Deadline ändern oder angepasste Testdateien erneut hochladen. An der Struktur der Testsysteme kann nichts mehr geändert werden.
+
+![alt text](images/wiki_doc_edit_task_modal.png "Aufgaben bearbeiten") 
+
 ## Dozent Dashboard Benutzerabgaben
 
+Als Dozent oder auch Tutor möchte man natürlich sehen wie der Status der Abgaben ist. Wir gehen dazu auf das `Dashboard`.
 
+Hier sieht man anhand eines realen Kurses (Namen angepasst) wie so eine Übersicht aussehen könnte. Pro Aufgabe gibt es also zwei Infofelder. Das rechte Feld hat aktuell keine Aussage, dass ist für einen späteren Plagiatcheck gedacht, leider aktuell noch nicht implementiert.
+Das linke Feld, wo standartmäßig eine Null und ansonsten Zahlen drin stehen, beschreibt den Abgabestatus der Aufgabe. Die Zahl bedeutet die Abgabeversuche, rot / grün meint nicht bestanden / bestanden.
+
+Das Icon links vor dem Namen beschreibt ob alle Aufgaben bestanden sind, oder ob noch etwas fehlt, oder falsch war.
+
+![alt text](images/wiki_doc_dashboard.png "Dashboard") 
 
 ## Neue Benutzerregistration
 
-Erklären das Einloggen über LDAP / CAS und dann man kann ändenr die ROLLEN
+Hier noch ein Satz zu der Benutzerverwaltung. Man möchte die Nutzer nicht alle per Hand anlegen. Deshalb läuft ein Login über normalerweise über ein CAS / LDAP System. Jemand der sich zum ersten Mal einloggt, wird dann dem *Feedbacksystem* hinzugefügt. Etwaige Konfigurationen sind unter Abschnitt Installation nachzulesen.
 
+## Studentenansicht
 
-## Benutzer kann Kurse suchen / beitreten
-Möglichkeit Kurse password zu schützen als Feature zu erweitern.
-Benutzer muss somit erst beitreten um Daten zu sehen
+Für Studenten sind die oben beschriebenen Abläufe eher uninteressant, was nun also ein Student machen muss, um erfolgreich mit dem *Feedbacksystem* umgehen zu können, soll hier kurz erläutert werden.
+
+Interessant ist, dass Studenten Kurse suchen / beitreten können. Über die Ansicht `Kurs suchen` kann das Suchfeld genutzt werden um bei zu vielen Kursen filtern zu können.
+
+![alt text](images/wiki_std_course_search.png "Kurse suchen") 
+
+Das Plus Symbol meint, dass man sich für diesen Kurs einschreibt, das bietet die Möglichkeit Kurse mit einem Passwort zu schützen, was aktuell aber noch nicht existiert.
+Benutzer muss aber erst einem Kurs beigetreten sein, um Daten sehen zu können. 
+
+Der Pfeil nach Rechts meint, dass man diesen Kurs öffnet.
+
+Die andere Ansicht zeigt seine eigenen Kurse an, die man mit Klick öffnen kann.
+![alt text](images/wiki_std_course_my.png "Meine Kurse") 
+
 
 ## Kurs importieren / exportieren
 
-## Admin Checker hinzufügen ber GUI (Name, ID)
+Wird das *Feedbacksystem* intensiver genutzt macht es Sinn Kurse exportieren und importieren zu können. Der Export geschieht in der Kursansicht. Wieder kann man die Menüleiste nutzen und dort auf `exportieren` klicken.
+
+![alt text](images/wiki_doc_c_ie_menu.png "Export Kurse") 
+
+Dadurch kann man eine Zip Datei runterladen, welche einerseits als Backup dient, aber auch als Grundlage genutzt werden kann, um einen neen Kurs zu erstellen.
+
+![alt text](images/wiki_doc_c_ie_zip.png "Kurse Zip") 
+
+
+Um einen Kurs nun also wieder zu importieren, nutzt man die `Kurs Importieren` Ansicht. Diese erlaubt  Zipdateien per Drag & Drop hochzuladen. Nun gibt zwei Möglicheiten wie der Kurs importiert werden soll.
+
+![alt text](images/wiki_doc_c_ie_import.png "Kurse Importieren") 
+
+Zum einen kann man einen Kurs zurückspielen, also als Wiederherstellung. Auch alle Studentenabgaben werden überschrieben, natürlich auch die Aufgabenstellungen. Dazu muss dann auch die KursID angegeben werden:
+
+
+![alt text](images/wiki_doc_c_ie_recover.png "Kurse Importieren") 
+
+Möchte man hingegen einen neuen Kurs bestehend auf einen früheren anlegen, wählt man den oberen Punkt:
+
+![alt text](images/wiki_doc_c_ie_new.png "Kurse Importieren") 
+
+
+Klick auf Importieren stößt den Import an.
+
+## Admin Checker hinzufügen
+
+Hat man einen neuen Checker implementiert (mehr dazu unter dem Entwicklerabschnitt) muss man diesem im System registrieren. Das wichtigste ist die eindeitige Checker ID, alles andere ist Beschreibung und Bennenung. Diese ID kommt vom Entwickler.
+
+Die Registrierung geht unter dem Sidebar Menu `Verbundene Systeme`.
+
+![alt text](images/wiki_admin_testsytems.png "Verbundene Systeme") 
+
+Mit Klick auf `Hinzufügen` öffnet sich die Eingabemaske. Hat der Entwickler bspw. nun einen Multiple Choice Checker mit der ID `multichoicechecker` entwickelt, dann reicht folgende beispielhafte Eingabe um den Checker ordnungsgemäß zu registrieren:
+
+![alt text](images/wiki_admin_testsytems_add.png "Hinzufügen eines Checkers") 
 
 
 ## Kurs Parameter
 
-## Aufgabenstellung vom Testsystem generieren lassen
+Ein Feature was aktuell noch nicht zur vollen Entfaltung gekommen ist, aber hoffentlich noch wird, sind **Kurs Parameter**. Das sind generische Parameter, die pro Kurs angelegt werden können und von jedem eingeschriebenen Studenten entsprechend mit Werten gefüllt werden können. Diese Parameter werden dann im Hintergrund automatisch bei jeder Abgabe dem Testystem übermittelt, nützlich für benutzerspezifische Daten (Zugangstoken usw.).
+
+Als *Dozent* fügt man diese Parameter über die Kursansicht hinzu. In der Menüleiste zunächst auf das Rädchen klicken. Mit Hinzufügen können weitere Parameter hinzugefügt werden (mit Mülleimersymbol kann man die wieder löschen).
+`Schließen und Speichern` fügt diese dem System hinzu.
+
+![alt text](images/wiki_doc_course_param.png "Kurs Parameter") 
+
+Als *Student* bearbeite ich meine Zugänge entsprechend über das Rad Symbol. Dort können dann Werte eingegeben und abgespeichert werden.
+
+![alt text](images/wiki_doc_course_param_stud.png "Kurs Parameter") 
+
+

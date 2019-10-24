@@ -1,0 +1,39 @@
+{
+    "sections": [
+        {
+            "description": "OK",
+            "query": "select mitarbeiter.Name, mitarbeiter.PNr from mitarbeiter join abteilung on mitarbeiter.ANr = abteilung.ANr where abteilung.AName = 'Vertrieb' order by mitarbeiter.Name asc, mitarbeiter.PNr asc;",
+            "order": "PNr"
+        },
+        {
+            "description": "Erst nach Namen, dann nach PNr sortieren",
+            "query": "select mitarbeiter.Name, mitarbeiter.PNr from mitarbeiter join abteilung on mitarbeiter.ANr = abteilung.ANr where abteilung.AName = 'Vertrieb' order by mitarbeiter.PNr asc, mitarbeiter.Name asc;",
+            "order": "PNr"
+        },
+        {
+            "description": "Erst Namen, dann PNr ausgeben",
+            "query": "SELECT PNr,Name FROM mitarbeiter M, abteilung A WHERE  A.ANr=M.ANr AND A.AName='Vertrieb' ORDER BY Name ASC ",
+            "order": "PNr"
+        },
+        {
+            "description": "Nicht aufsteigend sortiert.",
+            "query": "select mitarbeiter.Name, mitarbeiter.PNr from mitarbeiter join abteilung on mitarbeiter.ANr = abteilung.ANr where abteilung.AName = 'Vertrieb' order by mitarbeiter.PNr desc, mitarbeiter.Name desc; ",
+            "order": "PNr"
+        },
+        {
+            "description": "Nicht sortiert.",
+            "query": "select mitarbeiter.Name, mitarbeiter.PNr from mitarbeiter join abteilung on mitarbeiter.ANr = abteilung.ANr where abteilung.AName = 'Vertrieb'; ",
+            "order": "PNr"
+        },
+        {
+            "description": "Reihenfolge nicht eingehalten.",
+            "query": "select mitarbeiter.PNr, mitarbeiter.Name from mitarbeiter join abteilung on mitarbeiter.ANr = abteilung.ANr where abteilung.AName = 'Vertrieb' order by mitarbeiter.PNr asc, mitarbeiter.Name asc; ",
+            "order": "PNr"
+        },
+        {
+            "description": "Nur Mitarbeiter aus dem Vertrieb sollen ausgegeben werden.",
+            "query": "select mitarbeiter.PNr, mitarbeiter.Name  from mitarbeiter order by PNr asc, Name asc; ",
+            "order": "PNr"
+        }
+    ]
+}
