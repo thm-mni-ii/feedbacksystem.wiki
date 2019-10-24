@@ -1,4 +1,3 @@
-<script src="https://gist.github.com/andyferra/2554919.js"></script>
 # Intro 
 Im folgenden werden verschiedene Szenarien durchgespielt, wie das *Feedbacksystem* bedient werden kann. Wir beginnen chronologisch, mit dem was als erstes gemacht werden muss, wenn das System aufgesetzt worden ist.
 
