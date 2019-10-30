@@ -18,14 +18,43 @@ Gehostet unter: https://cloud.docker.com/u/thmmniii/repository/list
 
 ## Starten mit Docker 
 
+Angehängt ist hier eine Beispiel Konfiguration: 
 [docker-compose.yml](examples/docker-compose.yml).
 
-Need a folder `docker-config` next to the `docker-compose.yml` file with following supfolder:
+Damit diese direkt mit `docker-compose up -d` gestartet werden kann, werden eine ganze Reihe an Ordnern benötift, die alle in die Docker Container gemounted werden.
+Die Docker Compose Datei enthält Kommentare, die Erklären für was welche Einstellung nötig ist.
+
+<!--Es wird ein Ordner `docker-config` im gleichen Verzeichnis wie die `docker-compose.yml` Datei mit folgenden Unterordnern benötigt:
+
+* docker-config/secrettoken-checker/upload-dir
+* docker-config/sql-checker/upload-dir
+* docker-config/ws/upload-dir
+* docker-config/ws/zip-dir
+* docker-config/ws/markdown
+* docker-config/kafka1
+* docker-config/zoo1
+* docker-config/mysql1
+* docker-config/mysql2-->
+
+Mit folgendem `Linux` Befehl werden diese Ordner alle auf einmal erstellt.
 
 ````bash
-mkdir -p docker-config/secrettoken-checker/upload-dir docker-config/sql-checker/upload-dir docker-config/ws/upload-dir docker-config/ws/zip-dir docker-config/ws/markdown; cd docker-config; mkdir -p kafka1 mysql{1,2} zoo1; cd ..;
+mkdir -p docker-config/secrettoken-checker/upload-dir; cd docker-config; mkdir -p sql-checker/upload-dir kafka1 mysql{1,2} zoo1 ws/zip-dir; cd ws; mkdir upload-dir markdown; cd ../..;
 
 ````
+
+Es kann auch die Beispiel Ordnerstrucktur mit fertig konfigurierten `.yaml` Dateien für die Scala Applikationen benutzt werden: [docker-config.zip](examples/docker-config.zip).
+
+
+Es werden aber auch noch weitere Konfigurationsdateien benötigt, um die Beispiel `docker-compose.yml` Datei zum Laufen zu bringen.
+
+- eine p12 Keystone Zertifikat, benennung egal, muss aber in die `application.config` eingetragen des Webservices werden
+
+
+- ./docker-config/ws/cert.p12:/usr/local/appconfig/cert.p12
+- ./docker-config/sqlchecker/application.conf
+- ./docker-config/ws/application.properties:/usr/local/appconfig/application.properties
+- ./docker-config/secrettoken/application.conf:/usr/local/appconfig/application.config
 
 Erklären DOCKER Compose
 

@@ -8,7 +8,7 @@ services:
     # This is an somehow unsecure setting, because no password and user is needed, but we use this in a virtual network.
     - ALLOW_ANONYMOUS_LOGIN=yes
     volumes:
-    - ./docker-config/  :/bitnami/zookeeper  # Zookeeper working dir is mounted to keep all data after restart
+    - ./docker-config/zoo1:/bitnami/zookeeper  # Zookeeper working dir is mounted to keep all data after restart
                         
   kafka1:
     image: 'bitnami/kafka:latest'
@@ -34,7 +34,7 @@ services:
       MYSQL_ROOT_PASSWORD: superpasswd  # Database Password
       MYSQL_DATABASE: submissionchecker # Database User 
     volumes:
-    - ./docker-config/mysql1:/var/lib/mysql        # Keep DB after reload
+    - ./docker-config/mysql1:/var/lib/mysql   # Keep DB after reload
     ports:
     - "3308:3306"  # mysql can be access from 3308 outside the docker virtual network
 
@@ -57,10 +57,9 @@ services:
 
   ws:
     image: thmmniii/ws:dev-v0.3.8
-    depends_on:
-    - mysql1
+    depends_on: # the webservice (ws) needs a running database, kafka
+    - mysql1 
     - kafka1
-    - zoo1
     ports:
     - "443:8080" # WS is available with port 443 from outside  
     volumes:
@@ -73,10 +72,7 @@ services:
 
   secrettokenchecker:
     image: thmmniii/secrettokenchecker:dev-v0.3.8
-    depends_on:
-    - mysql1
-    - kafka1
-    - zoo1
+    depends_on: # The secrtetoken checker need a running ws
     - ws
     environment:
       HOST_UPLOAD_DIR: /home/bmnn57/submissioncheck/secrettoken-checker/upload-dir
@@ -88,10 +84,8 @@ services:
     - ./docker-config/secrettoken/application.conf:/usr/local/appconfig/application.config
   sqlchecker:
     image: thmmniii/sqlchecker:dev-v0.3.8
-    depends_on:
+    depends_on: # The sql checker need a running ws and Test-Database
     - mysql2
-    - kafka1
-    - zoo1
     - ws
     volumes:
     - ./docker-config/sql-checker/upload-dir:/upload-dir
