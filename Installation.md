@@ -21,57 +21,57 @@ Gehostet unter: https://cloud.docker.com/u/thmmniii/repository/list
 Angehängt ist hier eine Beispiel Konfiguration: 
 [docker-compose.yml](examples/docker-compose.yml).
 
-Damit diese direkt mit `docker-compose up -d` gestartet werden kann, werden eine ganze Reihe an Ordnern benötift, die alle in die Docker Container gemounted werden.
+Damit diese direkt mit `docker-compose up -d` gestartet werden kann, werden eine ganze Reihe an Ordnern benötigt, die alle in die Docker Container gemounted werden.
 Die Docker Compose Datei enthält Kommentare, die Erklären für was welche Einstellung nötig ist.
 
-<!--Es wird ein Ordner `docker-config` im gleichen Verzeichnis wie die `docker-compose.yml` Datei mit folgenden Unterordnern benötigt:
+Die verlinkte Ordnerstrucktur mit fertig konfigurierten `.yaml` Dateien für die Scala Applikationen kann benutzt werden um direkt zu starten [docker-config.zip](examples/docker-config.zip).
 
-* docker-config/secrettoken-checker/upload-dir
-* docker-config/sql-checker/upload-dir
-* docker-config/ws/upload-dir
-* docker-config/ws/zip-dir
-* docker-config/ws/markdown
-* docker-config/kafka1
-* docker-config/zoo1
-* docker-config/mysql1
-* docker-config/mysql2-->
+Es folgt nun aber eine Erklärung welche Konfigurationen alle unter Umständen gemacht werden müssen.
 
-Mit folgendem `Linux` Befehl werden diese Ordner alle auf einmal erstellt.
+### Konfiguration von den Docker Images
+
+Zunächst sollte man sich eine Ordnerstruktur erstellen um die Daten aus den Docker Container zu auch nach Beenden noch zu haben. Mit folgendem `Linux` Befehl werden diese Ordner alle auf einmal erstellt.
 
 ````bash
 mkdir -p docker-config/secrettoken-checker/upload-dir; cd docker-config; mkdir -p sql-checker/upload-dir kafka1 mysql{1,2} zoo1 ws/zip-dir; cd ws; mkdir upload-dir markdown; cd ../..;
 
 ````
 
-Es kann auch die Beispiel Ordnerstrucktur mit fertig konfigurierten `.yaml` Dateien für die Scala Applikationen benutzt werden: [docker-config.zip](examples/docker-config.zip).
+#### Konfiguration von *ws*
+
+Das Image beinhaltet eine Spring Boot Webanwendung. Diese erwartet eine Konfigurationsdatei `application.properties`, dort werden u.a. Datenbankverbindungen und das SSL Zertifikat konfiguriert. Die oben angegebene Datei ist schon für die Docker Composition eingerichtet, da die korrekten hostnamen angegeben wurden.
+
+*Hinweis:* Die Zeile `cas.client-host-url` muss prinzipiel immer angepasst werden auf die URL, unter der das Feedbacksystem laufen soll
+
+Falls ein anderer CAS und LDAP Server verwendet wird, müssen folgende Zeilen entsprechend angepasst werden. 
+````yaml
+# CAS Configuration
+cas.server-url-prefix: https://cas.thm.de/cas/
+cas.server-login-url: https://cas.thm.de/cas/login
+cas.client-host-url: https://feedback.mni.thm.de/
+cas.validation-type: CAS3
+
+# Use this option if you want to enable LDAP Authentification. It also is used to retreive more data than from CAS
+ldap.basedn: dc=fh-giessen-friedberg,dc=de
+ldap.url: ldaps://ldap.fh-giessen.de 
+````
+
+Es ist außerdem erforderlich ein gültiges *p12 Keystone Zertifikat* anzugeben. Folgende Zeile müssen entsprechend angepasst werden. Die `server.ssl.key-store` option verweist auf den Pfad **in** dem Docker Image. Daher wird auch in der Compose Datei das Zertifikat gemountet. Das kann beliebig gemacht werden.
+
+````yaml
+server.ssl.key-store: file:/usr/local/appconfig/cert.p12
+server.ssl.key-store-password: "superpassword" # Das zugehörige Password angeben
+````
+
+#### Konfiguration von *sqlchecker* und *secrettokenchecker*
+
+Die beiden Images beinhalten eine Scala Anwendung. Diese erwarten eine Konfigurationsdatei `application.conf`, dort werden u.a. Datenbankverbindungen und der Kafka Server angegeben.
+
+Es muss zunächts dort nichts angepasst werden, diese müssen den Images aber angeben werden.
 
 
-Es werden aber auch noch weitere Konfigurationsdateien benötigt, um die Beispiel `docker-compose.yml` Datei zum Laufen zu bringen.
-
-- eine p12 Keystone Zertifikat, benennung egal, muss aber in die `application.config` eingetragen des Webservices werden
 
 
-- ./docker-config/ws/cert.p12:/usr/local/appconfig/cert.p12
-- ./docker-config/sqlchecker/application.conf
-- ./docker-config/ws/application.properties:/usr/local/appconfig/application.properties
-- ./docker-config/secrettoken/application.conf:/usr/local/appconfig/application.config
+#### Gitlab Zugriff 
 
-Erklären DOCKER Compose
-
-
- Zertifikat unter `./docker-config/ws/cert.p12`
-
-
-# Konfiguration
-
-LDAP und CAS in yaml, wie geh das, was zu beachten ist
-
-Zertifikat verknüpfen
-
-
-GITLAB Zugriff einrichten fü den entsprechenden Checker --> bzw was ist der öffentliche Schlüssel von meinem DOCKER??!!
-
-
-
-
-## Starten der Applikation mit Gradle
+Das Docker Image `Secrettokenchecker` beinhaltet auch noch den GIT Checker. Dieser hat einen öffentlichen ssh Schlüssel, der dann in einen geigneten GITlab Account eingefügt werden muss. Den Schlüssel und mehr Informationen dazu unter: https://hub.docker.com/r/bees4ever/docker-git-ssh.
