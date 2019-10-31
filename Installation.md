@@ -5,6 +5,8 @@ Das *Feedbacksystem* besteht aus mehreren Applikationen, welche alle in Scala ge
 Daher werden für die einzelnen Docker Images angeboten, die nun kurz vorgestellt werden. Es folgt dann eine Beispiel Konfiguration mit einer `docker-compose` Datei, da die einzelnen Images zum Teil mehrere Variablen benötien.
 
 
+
+
 ## Übersicht Docker Images
 
 Gehostet unter: https://cloud.docker.com/u/thmmniii/repository/list
@@ -67,7 +69,7 @@ server.ssl.key-store-password: "superpassword" # Das zugehörige Password angebe
 
 Die beiden Images beinhalten eine Scala Anwendung. Diese erwarten eine Konfigurationsdatei `application.conf`, dort werden u.a. Datenbankverbindungen und der Kafka Server angegeben.
 
-Es muss zunächts dort nichts angepasst werden, diese müssen den Images aber angeben werden.
+Es muss zunächst dort nichts angepasst werden, diese müssen den Images aber angeben werden.
 
 
 
