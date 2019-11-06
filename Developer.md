@@ -87,22 +87,66 @@ Wir legen eine neue Klasse `HelloworldCheckExec` unter: `../scala/de.thm.ii.**/c
 mit folgendem Inhalt an:
 
 ````Scala
+package de.thm.ii.submissioncheck.checker
+import de.thm.ii.submissioncheck.SecretTokenChecker.{logger}
+/**
+  * Hello World Checker Class is an example
+  * @param compile_production flagg which compiles the path corresponding if app runs in docker or not
+  */
+class HelloworldCheckExec(override val compile_production: Boolean) extends BaseChecker(compile_production) {
+  /** the unique identification of a checker, will extended to "helloworldchecker" */
+  override val checkername = "helloworld"
+  /** define which configuration files the checker need - to be overwritten */
+  override val configFiles: List[String] = List("configfile")
+
+  /**
+    * perform a check of request, will be executed after processing the kafka message
+    * @param taskid submissions task id
+    * @param submissionid submitted submission id
+    * @param submittedFilePath path of submitted file (if zip or something, it is also a "file"
+    * @param isInfo execute info procedure for given task
+    * @param use_extern include an existing file, from previous checks
+    * @return check succeeded, output string, exitcode
+    */
+  override def exec(taskid: String, submissionid: String, submittedFilePath: String, isInfo: Boolean, use_extern: Boolean): (Boolean, String, Int) = {
+    var (baseFilePath, configfiles) = loadCheckerConfig(taskid)
+    val docentsContent = scala.io.Source.fromFile(configfiles(0).toString).mkString
+    val usersContent = scala.io.Source.fromFile(submittedFilePath).mkString
+    logger.warning(usersContent)
+    val success = (docentsContent.trim == usersContent.trim)
+    val output = s"The ${checkername} checker results: ${success}"
+    val exitcode = 0
+    (success, output, exitcode)
+  }
+
+}
+
 
 
 ````
 
 
+In `SecretTokenChecker.scala` registrieren wir die Mesage Handler
 
-Hinzufügen Topic definitionen
+Zu nächste Klasse instanzieren
 
 ````Scala
-  private val HELLOWORLD_SYSTEMIDTOPIC = "helloworld"
-  private val HELLOWORLD_CHECK_TOPIC = HELLOWORLD_SYSTEMIDTOPIC + LABEL_CHECK_REQUEST
-  private val HELLOWORLD_TASK_TOPIC = HELLOWORLD_SYSTEMIDTOPIC + LABEL_TASK_REQUEST
-  /** provides a Label for helloworld*/
-  val HELLOWORLD_CHECK_ANSWER_TOPIC = HELLOWORLD_SYSTEMIDTOPIC + LABEL_CHECK_ANSWER
-  /** provides a Label for task answer of helloworld*/
-  val HELLOWORLD_TASK_ANSWER_TOPIC = HELLOWORLD_SYSTEMIDTOPIC + LABEL_TASK_ANSWER
+val helloworldCheckExec = new HelloworldCheckExec(compile_production)
+````
+
+Dann die Handler registrieren
+````Scala
+private val control_helloworldchecker = Consumer
+    .plainSource(consumerSettings, Subscriptions.topics(helloworldCheckExec.checkerSubmissionRequestTopic))
+    .toMat(Sink.foreach(helloworldCheckExec.submissionReceiver))(Keep.both)
+    .mapMaterializedValue(DrainingControl.apply)
+    .run()
+
+  private val control_helloworldtaskchecker = Consumer
+    .plainSource(consumerSettings, Subscriptions.topics(helloworldCheckExec.checkerTaskRequestTopic))
+    .toMat(Sink.foreach(helloworldCheckExec.taskReceiver))(Keep.both)
+    .mapMaterializedValue(DrainingControl.apply)
+    .run()
 ````
 
 
@@ -113,10 +157,12 @@ Hinzufügen Topic definitionen
 Je nachdem was ein Checker können muss, bleibt es nicht ausgeschlossen, dass auch das Webfrontend angepasst werden muss. Möchte man beispielsweise einen Multiple Choice Checker ermöglichen, dann müssen auch eine diesbezügliche Eingabemöglich überhaupt da sein.
 
 
-### Advances
+### Advances (TODO)
 
 Einen Checker mit Python bauen
 
 ## Deployment 
+
+
 
 
