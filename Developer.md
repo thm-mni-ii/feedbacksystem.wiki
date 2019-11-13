@@ -150,7 +150,7 @@ private val control_helloworldchecker = Consumer
 ````
 
 
---> Als ZIP runterladen
+Siehe auch im SourceCode unter `secrettoken-checker/src/main/scala/de/thm/ii/submissioncheck/checker/HelloworldCheckExec.scala`.
 
 ### Hinweis
 
@@ -163,6 +163,12 @@ Einen Checker mit Python bauen
 
 ## Deployment 
 
+Die Feedback Software ist unter Docker Hub verfügbar (https://hub.docker.com/repository/docker/thmmniii/ws). Um Codeänderungen zur Verfügung zu stellen, muss einfach ein `tag` gepusht werden. Das Bauen und Veröffentlichen der Images läuft alles dann über Travis.
 
+Möchte man beispielsweise den Tag `v0.3.13` zu einem Commit mit dem Hash `18ad02e311fa7563ee0ea88d2cc09918d5d50d4d` hinzufügen, dann nutze man folgenden Befehl:
+`git tag -a v0.3.13 -m v0.3.13 18ad02e311fa7563ee0ea88d2cc09918d5d50d4d`
+
+Um den Tag zu veröffentlichen, sodass Travis auch informiert wird, pusht man den Tag mit: 
+`git push origin --tags`.
 
 
