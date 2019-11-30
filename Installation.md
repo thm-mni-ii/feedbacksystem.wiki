@@ -74,7 +74,15 @@ Die beiden Images beinhalten eine Scala Anwendung. Diese erwarten eine Konfigura
 Es muss zunächst dort nichts angepasst werden, diese müssen den Images aber angeben werden.
 
 
+Für den `secrettokenchecker` wird ein gültiger Private and Public RSA Key benötigt. Das Docker Image entählt immer selbstgenerierte Schlüssel. Der Public Key kann über folgenden Befehl herausgefunden werden.
 
+````bash
+ docker exec -it <Container ID> cat /root/.ssh/id_rsa.pub
+````
+
+Um sich Neukonfigurationen zu ersparen können auch eigene Schlüssel gemountet werden, wobei der *private key* die Berechtigung 400 haben muss. Ein Beispiel ist auch in dem Config Ordner angegeben.
+
+**WICHITG** Der priavte key sollte bald möglichst ausgetauscht werden
 
 #### Gitlab Zugriff 
 

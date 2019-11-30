@@ -82,6 +82,7 @@ services:
     #- /home/bmnn57/submissioncheck/secrettoken-checker/upload-dir:/home/bmnn57/submissioncheck/secrettoken-checker/upload-dir
     - ./docker-config/secrettoken-checker/upload-dir:/upload-dir
     - ./docker-config/secrettoken/application.conf:/usr/local/appconfig/application.config
+    - ./docker-config/secrettoken-checker/ssh:/root/.ssh # NOTE: private key must have modus 400!
   sqlchecker:
     image: thmmniii/sqlchecker:dev-v0.3.8
     depends_on: # The sql checker need a running ws and Test-Database
