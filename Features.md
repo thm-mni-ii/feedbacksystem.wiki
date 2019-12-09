@@ -10,4 +10,5 @@
 - Aufgaben anlegen / verwalten
 - Testsysteme kommunizieren über einen Message Broker (Kafka)
 - System läuft mittels Docker
-- Nützliche Testsysteme werden schon mitgeliefert: Git-Checker, SQL-Checker, Skript-Checker (Bash, PHP), Node Checker (Mocha Tests)
+- Nützliche Testsysteme werden schon mitgeliefert: Git-Checker, SQL-Checker, Skript-Checker (Bash, PHP), Node Checker (Mocha Tests), Plagiatchecker (nutzt sim https://manpages.ubuntu.com/manpages/trusty/man1/similarity-tester.1.html)
+- Testsysteme können erwartete / gesendete vor-berechnete Daten senden, die von Tutoren verglichen werden können. Bspw bei SQL Aufgaben werden berechnete Resultsets zurückgesendet.
