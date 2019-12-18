@@ -148,7 +148,7 @@ Scrollt man in dem Modalfenser weiter nach unten gibt es die Möglichkeit eine D
 
 Der Schritt davor, welcher "Lade Aufgabenstellung vom Testsystem" heißt bedeutet, dass man dem Testsystem hinterlegen kann, dass dieses Aufgaben abhängig vom angemeldeten Studenten generiert. Ist dies aktiviert, muss man natürlich auch dem Testsystem mitteilen wie das geschehen kann. 
 
-**Tatsächlich hat aktuell nur der `Secrettoken Checker` dieses Feature implementiert. Bei allen anderen System passiert einfach nichts.**
+**Tatsächlich hat aktuell nur der `Secrettoken Checker` und der `Multiple Choice Checker` dieses Feature implementiert. Bei allen anderen System passiert einfach nichts.**
 
 ![alt text](images/wiki_doc_c-task_modal2.png "Aufgaben hinzufügen") 
 
@@ -274,6 +274,40 @@ Mit Klick auf Bearbeitet öffnet sich auch hier ein Modalfenster.
 Dort kann man dann zuvor gemacht Fehler korrigieren :), die Deadline ändern oder angepasste Testdateien erneut hochladen. An der Struktur der Testsysteme kann nichts mehr geändert werden.
 
 ![alt text](images/wiki_doc_edit_task_modal.png "Aufgaben bearbeiten") 
+
+
+### Beispielkonfigurationen für weitere Checker
+
+#### Multiple Choice Checker
+
+Der `Multiple Choice Checker` bietet die Möglichkeit Single oder Multiple Choice Aufgaben zu definieren und diese auszuwerten.
+Pro Aufgabe wird eine CSV Datei benötigt, die die Antowrtmöglichkeiten enthält. Diese ist sehr simple aufgebaut, die erste SPalte sind die Fragenm die zweite Spalte die Definition ob die Antwort rihtig oder falsch ist:
+
+```CS
+"... ist eine mathematische Beweistechnik", true
+"... kommt von intuitiv und heißt so viel wie, ist ganz einfach", false
+"... wird in der Physik verwendet", false
+"... keine Ahnung", false
+```
+
+*Wichtig* Hierbei muss beachtet werden, dass man "Aufgabenstellung von extern" laden aktiviert ist, da der Checker die CSV Datei passend zu einer Aufgabe konvertiert.
+
+[choice-example.zip](examples/choice-example.zip).
+
+
+#### Plagiat Checker
+
+Der Plagiat Checker benötigt aktuell keine Konfiguration.
+
+
+#### Node Checker
+
+Der Node Checker erwartet eine npm configuration mit mocha Tests. Es handelt sich hierbei um mehrere Dateien, also wird diese Konfiguration als Zip abgegeben.
+
+[node-example.zip](examples/node-example.zip).
+
+Der Node Checker linkt die User Abgaben als `src` Ordner in den Node Config Ordner und startet folgenden Befehl: `npm run test`. Dieser muss dann mit sinnvollem Inhalt hinterlegt werden. Aktuell wird nur der Mocha Test unterstützt. Dieser wurdeim Node Checker so angepasst, dass die Ausgabe vom Testsystem verstanden wird.
+
 
 ## Dozent Dashboard Benutzerabgaben
 
