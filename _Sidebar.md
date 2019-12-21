@@ -2,6 +2,7 @@
 * [[Features|features]]
 * [[Benutzeranleitung|benutzeranleitung]]
 * [[Installation|installation]]
+* [[Backup|backup]]
 * [[Für Entwickler|developer]] 
   * [[Struktur des Systems|developer#struktur-des-systems]] 
   * [[Neuen Checker erstellen|developer#erstellung-eines-Checkers]]
