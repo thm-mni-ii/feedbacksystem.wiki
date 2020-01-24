@@ -72,9 +72,9 @@ Starten des SQL Checkers:
 
 ## Erstellung eines Checkers
 
-### Codesytle
+### Codesytle (ToDO)
 
-#### TODO TODO TODO TODO
+### Hello World Checker (Anleitung eines eigenen Checkers)
 
 Der *Secrettokenchecker* ist ein Anwendung, die mehrere Testsysteme beinhaltet. Daher werden wir basierend auf dem Modul "Secrettokenchecker", eine eigenen Beispiel Checker schreiben.
 
@@ -156,8 +156,38 @@ Siehe auch im SourceCode unter `secrettoken-checker/src/main/scala/de/thm/ii/sub
 
 Je nachdem was ein Checker können muss, bleibt es nicht ausgeschlossen, dass auch das Webfrontend angepasst werden muss. Möchte man beispielsweise einen Multiple Choice Checker ermöglichen, dann müssen auch eine diesbezügliche Eingabemöglich überhaupt da sein.
 
+### Eigenen Checker - Kafka Anbindung
 
-### Advances (TODO)
+Möchte man eine beliebige Anwendung an das Feedbacksystem anschließen, um es als Checker zu benutzen, muss folgendes implementiert werden.
+
+Jedes Testsystem hat einen eindeutigen Namen, dieser wird bei der Registrierung des Systems bei dem Webservice angeben. Diese ID muss bei allen Interaktionen von dem Webservice mit dem Testsystem konsistent verwendet werden.
+
+Die Beschreibung verwendet das Testsystem mit der ID „sqlchecker“ als Beispiel.
+
+Im folgenden ist eine Tabelle die erklärt auf welche Topics das Feedbacksystem anfragen sendet und auf welche es hört, wenn Antworten gesendet werden.
+
+
+*Kommunikation von dem Webservice zu den Testsystemen*
+
+
+| Spring Boot Webservice    |  Testsystem | 
+|---|---|
+|SEND|LISTEN| 
+| **Topic: [testsystemID]_new_task_request**  <br> Content (JSON): <ul><li>testfile_url</li> <li>taskid</li> <li>jwt_token</li> Wird benutzt beim Anlegen und Anpassen eines Tests und schickt die Testdatei an das Testsystem. <br> *Beispiel:* <br> <small>Topic: sqlchecker_new_task_request</small> <br> Content:  ``{"jwt_token":"eyJhb...","taskid":"12",    "testfile_url":"https://localhost:/.../tasks/12/..."}``|    **Topic: [testsystemID]_new_task_request**  <br> Der *jwt_token* wird zum Herunterladen der Datei unter *testfile_url* benötigt <br><br> Beispiel:<br> <small>Topic: sqlchecker_new_task_request</small> |
+|  **Topic: [testsystemID]_check_request**  <br> Content (JSON): <br> Entweder: <ul> <li>fileurl</li> <li>jwt_token</li> <li>submissionid</li> <li>submit_typ = file</li> <li>taskid</li> <li>userid</li></ul> <br> **ODER:**  <br> <ul><li>data</li> <li>submissionid</li> <li>submit_typ = data</li> <li>taskid</li>  <li>userid</li></ul>  <br> Je nach dem welcher submit_typ gewählt wurde, werden andere Parameter erwartet <br> *Beispiel:* <small>Topic: sqlchecker_check_request</small> <br> Content: `{"fileurl":"https://.../tasks/90/files/submissions...,"jwt_token":"eyJhb...","submissionid":"213","submit_typ":"file","taskid":"90","userid":"xxxx"}`|   **Topic: [testsystemID]_check_request** <br> <br> Der `jwt_token` wird zum Herunterladen der Datei unter `fileurl` benötigt. Wird nur ein String (`data`) gesendet, ist ein Herunterladen natürlich nicht notwendig. Diese Kafka Nachricht triggert den Test-Prozess, der am Ende eine Kafka Nachricht mit dem Ergebnis des Tests auslöst. <br> *Beispiel:* <br> <small>Topic: sqlchecker_check_request <small> |
+
+
+*Kommunikation vom Testsystem zu dem Webservice*
+
+| Spring Boot Webservice    |  Testsystem | 
+|---|---|
+|SEND|LISTEN| 
+| **Topic: [testsystemID]_new_task_answer** <br> Content (JSON): <br> <ul> <li>accept (true, false)</li> <li>error (etwaige Fehlermeldung)</li>  <li>taskid</li> </ul> <br> *Beispiel:* <br> <small>Topic: sqlchecker_check_answer</small> <br> Content: <br> ` {"accept:false,"error":"Please provide a file called db.sql”,"taskid":90}` <br> | **Topic: [testsystemID]_new_task_answer**  <br> Der Webservice speichert die Info zu der entsprechenden Aufgabe in die Datenbank. <br> |
+| **Topic: [testsystemID]_check_answer** <br>
+Content (JSON):  <br> <ul><li>passed (0=fail,1=passed)</li> <li>userid</li><li>taskid</li><li>submissionid</li> <li>data (Fehlermeldungen, Infos)</li><li>exitcode</li></ul> <br> Nachdem eine Abgabe ausgewertet wurde, wird das Ergebnis an den Webservice zurückgeschickt. <br> <small>Beispiel: </small> <br> <small>Topic: sqlchecker_check_answer</small><br> <small> Content:</small> `{ "exitcode":0, "userid":55, "taskid":90, "submissionid":1034 }` |  **Topic: [testsystemID]_check_answer** <br> Die Auswertung des Testsystems wird in der verbundenen Datenbank hinterlegt und dem Anwender per Webseite Sichtbar gemacht.|  
+
+
+### Einfacher Python Checker (TODO)
 
 Einen Checker mit Python bauen
 
