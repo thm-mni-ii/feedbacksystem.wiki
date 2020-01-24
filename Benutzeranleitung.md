@@ -309,6 +309,14 @@ Der Node Checker erwartet eine npm configuration mit mocha Tests. Es handelt sic
 Der Node Checker linkt die User Abgaben als `src` Ordner in den Node Config Ordner und startet folgenden Befehl: `npm run test`. Dieser muss dann mit sinnvollem Inhalt hinterlegt werden. Aktuell wird nur der Mocha Test unterstützt. Dieser wurdeim Node Checker so angepasst, dass die Ausgabe vom Testsystem verstanden wird.
 
 
+#### Regex Beispiel (Secrettoken Checker)
+
+Für den Secrettoken Checker gibt es auch eine Konfigurationen einer einfache Regex Aufgabe. Folgendes Zip enthält die PHP Datei, die den abgegbenen Regex eines Users auf eine Testdatei anwendet und überprüft ob alle Möglichkeiten richtig gematched wurden. Dieses Skript ist sicherlich noch erweiterbar.
+
+[regex_secrettokenchecker.zip](examples/regex_secrettokenchecker.zip).
+
+
+
 ## Dozent Dashboard Benutzerabgaben
 
 Als Dozent oder auch Tutor möchte man natürlich sehen wie der Status der Abgaben ist. Wir gehen dazu auf das `Dashboard`.
