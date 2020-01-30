@@ -158,6 +158,10 @@ Nach jedem Erstellen einer Aufgabe, gibt das jeweilige Testsystem ein Feedback, 
 
 ![An image](images/wiki_doc_c-task_feedb_ok.png)
 
+Es folgen nun einige Beispiele wie die einzelnen Testsysteme verwendet werden können. 
+
+* [[SQL Checker|testsystems/sqlchecker_01]]
+
 ### Aufgaben anlegen - SQL Abgaben (Tests auf realer DB)
 In unserem ersten Beispiel wollen wir nun eine SQL Aufgabe erstellen. Der zugehörige SQL Checker erwartet zwei Testdateien.
 
