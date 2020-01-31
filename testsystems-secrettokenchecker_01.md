@@ -8,6 +8,7 @@ Der `Secrettoken Checker` kann aktuell `php` und `bash` Dateien verarbeiten. Der
 
 Dem Testsystem wird immer eine Abgabedatei bereitgestellt, auch wenn der Benutzer das Testfeld genutzt hat. Wichtig ist auch, dass der Exitcode angibt, ob die Abgabe korrekt war oder nicht. Exitcode 0 meint korrekt, ansonsten war es falsch. Alles was das Skript an Output generiert wird an das Frontend weitergeleitet.
 
+Die Variable `infoflag` enthält den String `"info"` oder `""`. Das ist dazu gedacht, dass man Benutzerspezifische Aufgabenstellungen generieren kann. Wenn der String `"info"` gesetzt ist, dann wird der generierte Output des Skriptes als Aufgabenstellung für den Nutzer generiert.
 
 ````bash
 usershortname=$1 # CAS ID, i.e. abxx00

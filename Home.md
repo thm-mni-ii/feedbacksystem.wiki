@@ -5,6 +5,14 @@ Welcome to the feedbacksystem wiki!
 * [[Allgemein|home]]
 * [[Features|features]]
 * [[Benutzeranleitung|benutzeranleitung]]
+  * [[Multiplechoice Checker|testsystems/multichoicechecker_01]]
+  * [[GIT Checker|testsystems/gitchecker_01]]
+  * [[Secrettoken Checker|testsystems/secrettokenchecker_01]]
+  * [[Secrettoken Checker (Regex Beispiel)|testsystems/secrettokenchecker_02]]
+  * [[SQL Checker|testsystems/sqlchecker_01]]
+  * [[Node Checker|testsystems/nodechecker_01]]
+  * [[MultiChecker: GIT und Secrettoken|testsystems/gitandsecrettokenchecker_01]]
+  * [[Plagiat Checker|testsystems/plagiatchecker_01]]
 * [[Installation|installation]]
 * [[Backup|backup]]
 * [[Für Entwickler|developer]] 
@@ -14,7 +22,6 @@ Welcome to the feedbacksystem wiki!
 
 
 
-##### Beispielkonfigurationen für Aufgaben sind unter der Rubrik [[Benutzeranleitung|benutzeranleitung]] zu finden.
 
 
 
