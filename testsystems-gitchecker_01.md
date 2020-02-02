@@ -24,6 +24,6 @@ Diese Datei sieht so aus:
 }
 ````
 
-Der `API_TOKEN` für GITLAB wird über die `globalen Einstellungen` an das Testsystem hinzugefügt, siehe [[Benutzeranleitung|benutzeranleitung]](#kurs-parameter)
+Der `API_TOKEN` für GITLAB wird über die `globalen Einstellungen` an das Testsystem hinzugefügt, siehe [[Benutzeranleitung|benutzeranleitung#kurs-parameter]]
 
 Ein Beispiel für die GIT Checker Konfiguration: [git-example.zip](examples/git-example.zip).
