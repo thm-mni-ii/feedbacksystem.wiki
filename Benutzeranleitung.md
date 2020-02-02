@@ -235,11 +235,12 @@ Um einen Kurs nun also wieder zu importieren, nutzt man die `Kurs Importieren` A
 Zum einen kann man einen Kurs zurückspielen, also als Wiederherstellung. Auch alle Studentenabgaben werden überschrieben, natürlich auch die Aufgabenstellungen. Dazu muss dann auch die KursID angegeben werden:
 
 
-![alt text](images/wiki_doc_c_ie_recover.png "Kurse Importieren") 
+
+<img src="images/wiki_doc_c_ie_recover.png" alt="Kurse Importieren" width="350"/> 
 
 Möchte man hingegen einen neuen Kurs bestehend auf einen früheren anlegen, wählt man den oberen Punkt:
 
-![alt text](images/wiki_doc_c_ie_new.png "Kurse Importieren") 
+<img src="images/wiki_doc_c_ie_new.png" alt="Kurse Importieren" width="350"/> 
 
 
 Klick auf Importieren stößt den Import an.
@@ -256,6 +257,23 @@ Mit Klick auf `Hinzufügen` öffnet sich die Eingabemaske. Hat der Entwickler bs
 
 ![alt text](images/wiki_admin_testsytems_add.png "Hinzufügen eines Checkers") 
 
+Außerdem kann zu einem Testsystem festgelegt werden, welche `globalen Parameter` dieses Testsystem verwenden kann, das geht unter dem Abschnitt `Settings Keys`.
+
+Wie diese Einstellungen erstellt und angepasst werden können, wird im nächsten Abschnitt erklärt.
+
+
+## Globale Einstellungen / Testsystem Parameter
+
+Manche Aktionen, wie API Request an einen GITLAB Server benötigen Parameter / Einstellugen, diese können unter dem Menüpunkt `Einstellungen` hinzugefügt werden.
+
+
+![alt text](images/wiki_doc_global_settings_01.png "Übersicht globaler Einstellungen") 
+
+Mit Klick auf **Neue systemweite Einstellung hinzufügen** öffnet sich ein Dialog, mit folgenden Eingabemöglichkeiten:
+
+<img src="images/wiki_doc_global_settings_02.png" alt="neue Einstellung hinzufügen" width="400"/> 
+
+Es wird ein eindeutiger *Schlüssel* benötigt, wie auf den Wert zugegriffen werden kann. Der *Wert* ist die tatsächliche Inforamtion und der Typ ist wohl meistens `TEXT`, wobei die Eingabe bei *INT*, *BOOL* und *DATE* entsprechend geparsed abgespeichert und an das Testsystem übermittelt wird.
 
 ## Kurs Parameter
 

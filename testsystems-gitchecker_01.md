@@ -20,10 +20,10 @@ Diese Datei sieht so aus:
 ````JSON
 {
     "base_url": "https://git.thm.de/api/v4/projects/",
-    "API_TOKEN": "Abxxxxxxxxxxxxxx",
     //"docents": ["User Name"] (optinal)
 }
 ````
 
+Der `API_TOKEN` für GITLAB wird über die `globalen Einstellungen` an das Testsystem hinzugefügt, siehe [[Benutzeranleitung|benutzeranleitung]]
 
 Ein Beispiel für die GIT Checker Konfiguration: [git-example.zip](examples/git-example.zip).
