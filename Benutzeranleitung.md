@@ -262,7 +262,7 @@ Außerdem kann zu einem Testsystem festgelegt werden, welche `globalen Parameter
 Wie diese Einstellungen erstellt und angepasst werden können, wird im nächsten Abschnitt erklärt.
 
 
-## Globale Einstellungen / Testsystem Parameter
+## Globale Einstellungen
 
 Manche Aktionen, wie API Request an einen GITLAB Server benötigen Parameter / Einstellugen, diese können unter dem Menüpunkt `Einstellungen` hinzugefügt werden.
 
