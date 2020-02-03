@@ -185,9 +185,14 @@ Dort kann man dann zuvor gemacht Fehler korrigieren :), die Deadline ändern ode
 ![alt text](images/wiki_doc_edit_task_modal.png "Aufgaben bearbeiten") 
 
 
+
+
 ## Dozent Dashboard Benutzerabgaben
 
-Als Dozent oder auch Tutor möchte man natürlich sehen wie der Status der Abgaben ist. Wir gehen dazu auf das `Dashboard`.
+Als Dozent oder auch Tutor möchte man natürlich sehen wie der Status der Abgaben ist. 
+Mehr dazu unter: [[Dasboard|admin/dashboard]].
+
+Wir gehen dazu auf das `Dashboard`.
 
 Hier sieht man anhand eines realen Kurses (Namen angepasst) wie so eine Übersicht aussehen könnte. Pro Aufgabe gibt es also zwei Infofelder. Das rechte Feld hat aktuell keine Aussage, dass ist für einen späteren Plagiatcheck gedacht, leider aktuell noch nicht implementiert.
 Das linke Feld, wo standartmäßig eine Null und ansonsten Zahlen drin stehen, beschreibt den Abgabestatus der Aufgabe. Die Zahl bedeutet die Abgabeversuche, rot / grün meint nicht bestanden / bestanden.
