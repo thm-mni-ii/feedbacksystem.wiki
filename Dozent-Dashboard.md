@@ -9,3 +9,10 @@ Das linke Feld, wo standartmäßig eine Null und ansonsten Zahlen drin stehen, b
 Das Icon links vor dem Namen beschreibt ob alle Aufgaben bestanden sind, oder ob noch etwas fehlt, oder falsch war.
 
 ![alt text](images/wiki_doc_dashboard.png "Dashboard") 
+
+Mit Klick auf das Bewertungsfeld ![alt text](images/wiki_doc_admin_dashboard_field.png "Bewertungsfeld") gelangt man zur Detailansicht der *letzten Abgabe* des Users.
+
+
+![alt text](images/wiki_doc_admin_dashboard_deail.png "Dashboard Detail"). Man kann die letzte Abgabe auch als *bestanden* markieren mit Klick auf den Button `Abgabe als Bestanden markieren`.
+
+
