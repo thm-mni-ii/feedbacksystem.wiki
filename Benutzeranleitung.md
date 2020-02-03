@@ -142,7 +142,8 @@ Es gibt außerdem die Möglichkeit verschiedene Checker miteinander zu verknüpf
 
 Hier sehen wir nun die Eingabemaske, um eine neue Aufgabe zu erstellen. Zunächst gibt man einen Namen und eine Aufgabenbeschreibung ein.
 
-![alt text](images/wiki_doc_c-task_modal.png "Aufgaben hinzufügen") 
+
+<img src="images/wiki_doc_c-task_modal.png" alt="Aufgaben hinzufügen" width="300">
 
 Scrollt man in dem Modalfenster weiter nach unten gibt es die Möglichkeit eine Deadline für die Abgabe anzugeben.
 
@@ -150,7 +151,8 @@ Der Schritt davor, welcher "Lade Aufgabenstellung vom Testsystem" heißt bedeute
 
 **Tatsächlich hat aktuell nur der `Secrettoken Checker` und der `Multiple Choice Checker` dieses Feature implementiert. Bei allen anderen System passiert einfach nichts.**
 
-![alt text](images/wiki_doc_c-task_modal2.png "Aufgaben hinzufügen") 
+<img src="images/wiki_doc_c-task_modal2.png" alt="Aufgaben hinzufügen" width="300">
+
 
 Wie man nun den Checker an sich konfiguriert, wird nun anhand von Beispielen erklärt.
 
@@ -165,8 +167,8 @@ Es folgen nun einige Beispiele wie die einzelnen Testsysteme verwendet werden k�
 * [[Multiplechoice Checker|testsystems/multichoicechecker_01]]
 * [[GIT Checker|testsystems/gitchecker_01]]
 * [[Secrettoken Checker|testsystems/secrettokenchecker_01]]
-* [[Secrettoken Checker (Regex Beispiel)|testsystems/secrettokenchecker_02]]
 * [[SQL Checker|testsystems/sqlchecker_01]]
+* [[Secrettoken Checker (Regex Beispiel)|testsystems/secrettokenchecker_02]]
 * [[Node Checker|testsystems/nodechecker_01]]
 * [[MultiChecker: GIT und Secrettoken|testsystems/gitandsecrettokenchecker_01]]
 * [[Plagiat Checker|testsystems/plagiatchecker_01]]

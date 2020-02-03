@@ -1,4 +1,4 @@
-Welcome to the feedbacksystem wiki!
+Willkommen zur Wiki vom Feedbacksystem
 
 ## Inhaltsverzeichnis:
 
@@ -10,8 +10,8 @@ Welcome to the feedbacksystem wiki!
     * [[Multiplechoice Checker|testsystems/multichoicechecker_01]]
     * [[GIT Checker|testsystems/gitchecker_01]]
     * [[Secrettoken Checker|testsystems/secrettokenchecker_01]]
-    * [[Secrettoken Checker (Regex Beispiel)|testsystems/secrettokenchecker_02]]
     * [[SQL Checker|testsystems/sqlchecker_01]]
+    * [[Secrettoken Checker (Regex Beispiel)|testsystems/secrettokenchecker_02]]
     * [[Node Checker|testsystems/nodechecker_01]]
     * [[MultiChecker: GIT und Secrettoken|testsystems/gitandsecrettokenchecker_01]]
     * [[Plagiat Checker|testsystems/plagiatchecker_01]]
@@ -21,6 +21,3 @@ Welcome to the feedbacksystem wiki!
   * [[Struktur des Systems|developer#struktur-des-systems]] 
   * [[Neuen Checker erstellen|developer#erstellung-eines-Checkers]]
   * [[Änderung deployen|developer#deployment]]
-
-
-
