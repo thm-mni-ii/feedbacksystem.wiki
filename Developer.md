@@ -193,30 +193,30 @@ Einen Checker mit Python bauen
 
 
 ## Lokales Arbeiten am System
-Als Entwicklungsumgebung eignet sich fuer das Projekt am besten Jetbrains Intellij. Durch
-gute Einbindung von Scala und Gradle laesst sich alles schneller einrichten.
+Als Entwicklungsumgebung eignet sich für das Projekt am besten Jetbrains Intellij. Durch
+gute Einbindung von Scala und Gradle lässt sich alles schneller einrichten.
 
 Damit jetzt an einem bestimmten Systemteil entwickelt werden kann, wird dieser am besten aus dem Dockerumfeld
-entfernt behandelt und Referenzen im Code muessen dementsprechend angepasst werden.
+entfernt behandelt und Referenzen im Code müssen dementsprechend angepasst werden.
 
 Weil die essenziellen Codeteile sich aus dem Frontend und dem Webservice(ws) zusammensetzen werde ich im
 folgenden beschreiben, wie man an diesen Teilen arbeiten kann.
 
 Derzeit befinden sich im Frontend zwei Referenzen welche die Anbindung an das Backend darstellen.
-Um das lokale Arbeiten zu ermoeglichen, ist ein hinzufuegen des "httpInterceptorProvider" notwendig.
+Um das lokale Arbeiten zu ermöglichen, ist ein hinzufügen des "httpInterceptorProvider" notwendig.
 Unter dem Pfad "feedbacksystem/web-gui/src/app/app.module.ts" findet sich die Datei, welche Angular Module verwaltet.
 Damit eine Portweiterleitung auf localhost:8080 erfolgen kann muss Zeile 215 entsprechend mit "providers: [CookieService],[httpInterceptorProviders]" ersetzt werden.
 
-Die Zweite Referenz bezieht sich auf den Endpunkt des Websockets fuer die Konferenz Services.
+Die Zweite Referenz bezieht sich auf den Endpunkt des Websockets für die Konferenz Services.
 Die Datei befindet sich unter "feedbacksystem/web-gui/src/app/service/classroom.service.ts". In Zeile
 76 muss die Domain "https://feedback.mni.thm.de/websocket" mit "https://localhost:8080/websocket" ersetzt werden.
 
 ### Arbeiten am Frontend
-Um ein Neustarten des Webservices bei arbeiten am Frontend zu verhindern, bietet Angular die Moeglichkeit
-mit einem Webservice ein automatisches aktualisieren der Seite im Browser durch Aenderungen an den Quelldateien an.
+Um ein Neustarten des Webservices bei arbeiten am Frontend zu verhindern, bietet Angular die Möglichkeit
+mit einem Webservice ein automatisches aktualisieren der Seite im Browser durch Änderungen an den Quelldateien an.
 Um diesen Webservice zu starten muss man lediglich in der Kommandozeile zu dem Pfad "feedbacksystem/web-gui/"
 navigieren und "npm start" eingeben. Die Addresse "localhost:4200" spiegelt jetzt immer ein Abbild des Quellcodes dar.
-Sollte die automatische Aktualisierung ausbleiben kann das starten des Arbeitsenvironments mit sudo das Problem loesen.
+Sollte die automatische Aktualisierung ausbleiben kann das starten des Arbeitsenvironments mit sudo das Problem lösen.
 
 ## Deployment 
 
