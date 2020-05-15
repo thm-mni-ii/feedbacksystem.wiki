@@ -194,10 +194,13 @@ Einen Checker mit Python bauen
 
 ## Lokales Arbeiten am System
 Als Entwicklungsumgebung eignet sich für das Projekt am besten Jetbrains Intellij. Durch
-gute Einbindung von Scala und Gradle lässt sich alles schneller einrichten.
+gute Einbindung von Scala und Gradle lässt sich das Projekt einfach einrichten. Auf der
+Startseite wählt man bei dem zu öffnenden Projekt den Gitlink dieses Repositories und Intellij
+kümmert sich automatisch um das herunterladen und indexieren der Dateien.
 
 Damit jetzt an einem bestimmten Systemteil entwickelt werden kann, wird dieser am besten aus dem Dockerumfeld
 entfernt behandelt und Referenzen im Code müssen dementsprechend angepasst werden.
+Die Anderen Services werden mit einem Aufruf von "docker-compose up -d" zum laufen gebracht.
 
 Weil die essenziellen Codeteile sich aus dem Frontend und dem Webservice(ws) zusammensetzen werde ich im
 folgenden beschreiben, wie man an diesen Teilen arbeiten kann.
