@@ -26,13 +26,13 @@
     **Content:** 
 ```js
 {
-   "email":"simon.schniedenharn@mni.thm.de",
-   "username":"ssnd94",
-   "surname":"Schniedenharn",
+   "email":"John.Doe@mni.thm.de",
+   "username":"jodo94",
+   "surname":"Doe",
    "role_id":1,
    "user_id":459,
    "role_name":"admin",
-   "prename":"Simon"
+   "prename":"John"
 }
 ```
  
