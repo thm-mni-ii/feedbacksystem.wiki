@@ -3,6 +3,6 @@
 [[GetUsers]]  
 [[PostUser]]  
 [[GrantModerator]]
-[[DeleteUser]]
-[[DeleteUsers]]
+[[DeleteUser]]  
+[[DeleteUsers]]  
 ## Course API
