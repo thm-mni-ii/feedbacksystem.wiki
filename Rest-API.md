@@ -1,7 +1,7 @@
 ## User API
 [[GetUser]]  
 [[GetUsers]]  
-[[PostUser]]
+[[PostUser]]  
 [[GrantModerator]]
 
 ## Course API
