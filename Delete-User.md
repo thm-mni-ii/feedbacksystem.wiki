@@ -1,4 +1,4 @@
-**Post User**
+**Delete User**
 ----
   Delete a User
 
