@@ -24,7 +24,8 @@
 
   * **Code:** 200 <br />
     **Content:** 
-`{
+```js
+{
    "email":"simon.schniedenharn@mni.thm.de",
    "username":"ssnd94",
    "surname":"Schniedenharn",
@@ -32,7 +33,7 @@
    "user_id":459,
    "role_name":"admin",
    "prename":"Simon"
-}`
+}```
  
 * **Error Response:**
 
