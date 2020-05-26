@@ -10,4 +10,5 @@
 [[GetCourses]]  
 [[PostCourse]]   
 [[UpdateCourse]]  
-[[SubscribeCourse]] 
+[[SubscribeCourse]]  
+[[GetCourseUsers]] 
