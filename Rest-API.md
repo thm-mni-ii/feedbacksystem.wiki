@@ -9,3 +9,5 @@
 [[GetCourse]]  
 [[GetCourses]]  
 [[PostCourse]]  
+[[UpdateCourse]] 
+[[SubscribeCourse]] 
