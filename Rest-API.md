@@ -7,3 +7,4 @@
 [[DeleteUsers]]  
 ## Course API
 [[GetCourses]]
+[[PostCourse]]
