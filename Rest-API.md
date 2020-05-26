@@ -8,6 +8,6 @@
 ## Course API
 [[GetCourse]]  
 [[GetCourses]]  
-[[PostCourse]]  
-[[UpdateCourse]] 
+[[PostCourse]]   
+[[UpdateCourse]]  
 [[SubscribeCourse]] 
