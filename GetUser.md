@@ -33,7 +33,8 @@
    "user_id":459,
    "role_name":"admin",
    "prename":"Simon"
-}```
+}
+```
  
 * **Error Response:**
 
