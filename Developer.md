@@ -202,17 +202,8 @@ Damit jetzt an einem bestimmten Systemteil entwickelt werden kann, wird dieser a
 entfernt behandelt und Referenzen im Code müssen dementsprechend angepasst werden.
 Die Anderen Services werden mit einem Aufruf von "docker-compose up -d" zum laufen gebracht.
 
-Weil die essenziellen Codeteile sich aus dem Frontend und dem Webservice(ws) zusammensetzen werde ich im
-folgenden beschreiben, wie man an diesen Teilen arbeiten kann.
-
-Derzeit befinden sich im Frontend zwei Referenzen welche die Anbindung an das Backend darstellen.
-Um das lokale Arbeiten zu ermöglichen, ist ein hinzufügen des "httpInterceptorProvider" notwendig.
-Unter dem Pfad "feedbacksystem/web-gui/src/app/app.module.ts" findet sich die Datei, welche Angular Module verwaltet.
-Damit eine Portweiterleitung auf localhost:8080 erfolgen kann muss Zeile 215 entsprechend mit "providers: [CookieService],[httpInterceptorProviders]" ersetzt werden.
-
-Die Zweite Referenz bezieht sich auf den Endpunkt des Websockets für die Konferenz Services.
-Die Datei befindet sich unter "feedbacksystem/web-gui/src/app/service/classroom.service.ts". In Zeile
-76 muss die Domain "https://feedback.mni.thm.de/websocket" mit "https://localhost:8080/websocket" ersetzt werden.
+Dazu ist es erforderlich, dass in der Datei `feedbacksystem/web-gui/src/app/app.module.ts` die Zeile 215 durch den `httpInterceptorProviders` erweitert wird. \
+**Vorher**: `providers: [CookieService]` **Nachher**: `providers: [CookieService, httpInterceptorProviders]`
 
 ### Arbeiten am Frontend
 Um ein Neustarten des Webservices bei arbeiten am Frontend zu verhindern, bietet Angular die Möglichkeit
