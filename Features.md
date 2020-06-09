@@ -20,6 +20,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 |ADMIN|x|x|x|x|x|x|x|x|x|x| 
 |MODERATOR|x|x|x|x|x|x|-|x|x|x| 
-|DOZENT|x|-|x|x|x|x|-|-|x|x| 
+|DOZENT|x|-|x|-|x|x|-|-|x|x| 
 |TUTOR|x|-|x|-|x|x|-|-|x|-| 
 |USER / STUDENT|x|-|-|-|-|-|-|-|-|-| 
