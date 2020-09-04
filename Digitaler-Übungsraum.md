@@ -7,11 +7,12 @@ Nach einem Klick auf den "Go Online" Button befindet man sich in der Übersicht 
 Die Folgenden Use Cases beschreiben den Umfang des Features:
 
 1.	Ein Studierender kann ein Ticket erstellen und teilt so dem Dozenten/den Tutoren mit, dass er Hilfe benötigt.
-2.  	Dozenten/Tutoren sehen geöffnete Tickets und können mit einem Klick auf das Ticket in die Konferenz des Erstellers wechseln bzw. wenn dieser in keiner Konferenz ist, ihn/sie bitten, in eine neu erstellte Konferenz zu wechseln.
-3.	Für Studierende besteht die Möglichkeit, eigene Konferenzräume zu erstellen (Gruppenaufgaben).
-4.	Studierende können offenen Konferenzräumen beitreten (Gruppenaufgaben).
-5.	Dozenten/Tutoren können jederzeit in alle Konferenzen mit einem Klick wechseln.
-6. 	Der Dozent kann eine (Audio-)Mitteilung an alle Kursteilnehmer senden.
+2.  	Dozenten/Tutoren sehen geöffnete Tickets und können mit einem Klick auf das Ticket in die Konferenz des Erstellers wechseln 
+3.      Wenn der Ticketersteller in keiner Konferenz ist, wird er/sie gebeten, in eine neu erstellte Konferenz zu kommen.
+4.	Für Studierende besteht die Möglichkeit, eigene Konferenzräume zu erstellen (Gruppenaufgaben).
+5.	Studierende können offenen Konferenzräumen beitreten (Gruppenaufgaben).
+6.	Dozenten/Tutoren können jederzeit in alle Konferenzen mit einem Klick wechseln.
+7. 	Der Dozent kann eine (Audio-)Mitteilung an alle Kursteilnehmer senden.
 
 ### Ticket erstellen
 Um zu signalisieren, dass ein Student Hilfe braucht, erstellt er ein Ticket mit einem Titel und einer kurzen Beschreibung.
