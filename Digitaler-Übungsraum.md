@@ -24,8 +24,6 @@ Häufig werden studentische Abgaben als Gruppen bearbeitet. Damit Übungsgruppen
 
 ### Kurskonferenz
 Es gibt eine Konferenz pro Kurs, die der Dozent benutzen kann um alle Mitglieder im Übungsraum zu erreichen. Durch eine Mitteilung werden zuerst alle Studenten aufgefordert der Kurskonferenz beizutreten und anschliessend kann der Dozent Mitteilungen an alle machen.
-## Technische Umsetzung
-
 
 ## Interface
 
