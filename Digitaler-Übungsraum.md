@@ -1,5 +1,3 @@
-# Digitaler Übungsraum
-
 Um die Kommunikation zwischen Studenten und Lehrenden zu vereinfachen bietet das Feedbacksystem die Möglichkeit über eine Schnittstelle
 webbasierte Konferenzsysteme zu integrieren. Aktuell existieren Anbindungen zu [Jitsi](https://github.com/jitsi) und [BigBlueButton](https://github.com/bigbluebutton/bigbluebutton). Neben dem Kommunizieren über Konferenzsysteme gibt es ein internes Ticketsystem welches hilft gezielt Tutoren an Studenten mit Hilfewunsch zuzuordnen. 
 
