@@ -15,7 +15,7 @@ Die Folgenden Use Cases beschreiben den Umfang des Features:
 
 ### Ticket erstellen
 Um zu signalisieren, dass ein Student Hilfe braucht erstellt er ein Ticket mit einem Titel und einer kurzen Beschreibung.
-Dieses Ticket wird jetzt in er Schlange aller geöffneten Tickets eingereiht. Ist ein Tutor mit seinem letzten Ticket fertig kann er sich
+Dieses Ticket wird jetzt in einer Schlange aller geöffneten Tickets eingereiht. Ist ein Tutor mit seinem letzten Ticket fertig kann er sich
 das neu erstellte Ticket zuweisen und entweder den Studenten über das Ticket anrufen oder gegebenenfalls in eine existierende Konferenz
 dazukommen.
 
@@ -35,4 +35,4 @@ Ausserdem befindet sich hier die Anzeige der aktuell geöffneten Tickets. Der Be
 - grün = der eigenen person zugewiesen
 
 Für Studenten ist die gleiche Übersichtsseite mit weniger Information über andere Teilnehmer vorgesehen. So sehen Studenten lediglich die eigenen
-Tickets und deren Status sowie Dozenten/Tutoren in der Mitgliederliste jedoch keine anderen Studenten. Über eine Positionsnummer sieht ein Student wie weit das eigene Ticket in der Ticketschlange ist und wann er mit einer Rückmeldung eines Tutoren rechnen kann.
+Tickets, deren Status sowie Dozenten/Tutoren in der Mitgliederliste, jedoch keine anderen Studenten. Über eine Positionsnummer sieht ein Student wie weit das eigene Ticket in der Ticketschlange ist und wann er mit einer Rückmeldung eines Tutoren rechnen kann.
