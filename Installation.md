@@ -4,17 +4,11 @@ Das *Feedbacksystem* besteht aus mehreren Applikationen, welche alle in Scala ge
 
 Daher werden für die einzelnen Docker Images angeboten, die nun kurz vorgestellt werden. Es folgt dann eine Beispiel Konfiguration mit einer `docker-compose` Datei, da die einzelnen Images zum Teil mehrere Variablen benötien.
 
-
-
-
-
-
 ## Übersicht Docker Images
 
 Gehostet unter: https://cloud.docker.com/u/thmmniii
 
 * **http** - Webservice: Beinhaltet das Web Front- und Backend inklusive REST API
-* **sqlchecker** - SQL Datenbank Checker: Kommuniziert mit **ws** über Kafka und testen SQL Aufgaben
 * **master-runner** - Applikation enthält Testsysteme: Bash-, SQL-Checker Kommuniziert mit **http** über http(s) und testen passende Abgaben
 * **bashenv** - Bash Image: bash und php Interpreter für Skript Checker
 
