@@ -1,0 +1,58 @@
+version: '3'
+
+services:
+  mysql1:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --sql_mode=""
+    restart: always
+    volumes:
+      - ./data/mysql1:/var/lib/mysql
+    env_file: config/env/mysql1.env
+
+  http:
+    image: thmmniii/http:dev-latest
+    restart: always
+    depends_on:
+      - mysql1
+      - master-runner
+    volumes:
+      - ./data/upload-dir:/upload-dir
+      - ./data/zip-dir:/zip-dir
+      - ./data/shared-messages:/shared-messages
+      - ./config/http:/usr/local/ws/conf
+    env_file: config/env/http.env
+
+  mysql2:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --sql_mode=""
+    restart: always
+    volumes:
+      - ./data/mysql2:/var/lib/mysql
+    env_file: config/env/mysql2.env
+    
+  master-runner:
+    image: thmmniii/master-runner:dev-latest
+    restart: always
+    depends_on:
+      - mysql2
+    ports:
+      - "8081:8081"
+    volumes:
+      - /tmp/feebi:/dockertemp # A temp dir where docker image stores task submissions temporarily
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/upload-dir:/upload-dir
+    env_file: config/env/master-runner.env
+
+  bashenv:
+    image: thmmniii/bashenv:dev-latest
+  
+  proxy:
+    image: nginx:alpine
+    volumes:
+    - "./config/nginx:/etc/nginx/conf.d:ro"
+    - "./config/nginx-ssl:/etc/nginx/ssl:ro"
+    ports:
+    - "80:80"
+    - "443:443"
+    depends_on:
+    - http
