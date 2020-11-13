@@ -20,7 +20,7 @@ Angehängt ist hier eine Beispiel Konfiguration:
 
 Damit diese  gestartet werden kann, werden eine ganze Reihe an Ordnern und Datein benötigt.
 
-[docker-config.zip](examples/docker-config.zip) kann genutz werdenm um dies zu vereinfachen.
+[docker-config.zip](examples/docker-config.zip) kann genutz werden um dies zu vereinfachen.
 
 Es folgt nun aber eine Erklärung welche Konfigurationen noch gemacht werden müssen.
 
