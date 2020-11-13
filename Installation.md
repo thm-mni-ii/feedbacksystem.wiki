@@ -22,7 +22,7 @@ Damit diese direkt mit `docker-compose up -d` gestartet werden kann, werden eine
 
 [docker-config.zip](examples/docker-config.zip) kann genutz werden um dies zu vereinfachen.
 
-Es folgt nun aber eine Erklärung welche Konfigurationen alle unter Umständen gemacht werden müssen.
+Es folgt nun aber eine Erklärung welche Konfigurationen gemacht werden müssen.
 
 ### Konfiguration von den Docker Images
 
