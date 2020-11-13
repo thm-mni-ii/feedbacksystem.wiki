@@ -18,11 +18,11 @@ Gehostet unter: https://cloud.docker.com/u/thmmniii
 Angehängt ist hier eine Beispiel Konfiguration: 
 [docker-compose.yml](examples/installation/docker-compose.yml).
 
-Damit diese direkt mit `docker-compose up -d` gestartet werden kann, werden eine ganze Reihe an Ordnern benötigt und Daten.
+Damit diese  gestartet werden kann, werden eine ganze Reihe an Ordnern und Datein benötigt.
 
-[docker-config.zip](examples/docker-config.zip) kann genutz werden um dies zu vereinfachen.
+[docker-config.zip](examples/docker-config.zip) kann genutz werdenm um dies zu vereinfachen.
 
-Es folgt nun aber eine Erklärung welche Konfigurationen gemacht werden müssen.
+Es folgt nun aber eine Erklärung welche Konfigurationen noch gemacht werden müssen.
 
 ### Konfiguration von den Docker Images
 
@@ -34,14 +34,14 @@ Das Image beinhaltet eine Spring Boot Webanwendung. Diese wird über die `config
 
 
 **Hinweise:**
-* `JWT_SECRET` sollte aus Sicherheitsgründen immer auf einen sicheren zufälligen Wert gesetzt werden. Auch ist es empfollen 
-* Die `SERVER_HOST` variable muss prinzipiel immer angepasst werden auf die URL, unter der das Feedbacksystem laufen soll
-* `MYSQL_PASSWORD` sollte geändert und auf den selben Wert wie in `mysql1.env` gesetzt werden
-* Die Variablen in `BBB` müssen geändert werden soll das Konferenz-Feature verwendet werden.
+* `JWT_SECRET` sollte aus Sicherheitsgründen immer auf einen sicheren zufälligen Wert gesetzt werden.
+* Die `SERVER_HOST` variable muss prinzipiel immer angepasst werden auf die URL, unter der das Feedbacksystem laufen soll.
+* `MYSQL_PASSWORD` sollte geändert und auf den selben Wert wie in `mysql1.env` gesetzt werden.
+* Die Variablen im `BBB`-Abschnitt müssen geändert werden, wenn das Konferenz-Feature verwendet werden soll.
 
 #### Konfiguration von *master-runner*
 
-Diese wird über die `config/env/master-runner.env` konfiguriert, dort werden u.a. Datenbankverbindungen für den SQL-Checker konfiguriert.
+Der master-runner wird über die `config/env/master-runner.env` konfiguriert, dort werden u.a. Datenbankverbindungen für den SQL-Checker konfiguriert.
 
 **Hinweise:**
 * `SQL_SERVER_PASSWORD` sollte geändert und auf den selben Wert wie in `mysql2.env` gesetzt werden
@@ -58,4 +58,4 @@ Dort muss `server_name` auf den Hostname der verwendet werden soll gesetzt werde
 
 Für den Produktiv Einsatz ist es notwendig das Zertifikat und den Schlüssel in 'config/nginx-ssl'. Durch ein gültiges Zertifikat und dazugehörigen Schlüssel zu ersetzen.
 
-**Wichtig:** Die Zertifikats-Datei sollte die gesamte Zertifikats-Kette (bis auf die Root-CA) beinhalten, sonst kommt es von einigen Client-Systemen aus zu Verbindungsproblemen!
+**Wichtig:** Die Zertifikats-Datei sollte die gesamte Zertifikats-Kette (bis auf die Root-CA) beinhalten, sonst kommt es bei einigen Client-Systemen zu Verbindungsproblemen!
