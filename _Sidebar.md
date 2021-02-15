@@ -4,6 +4,7 @@
   * [[Dasboard|Dozent-Dashboard]]
   * *Checker*
     * [[Multiplechoice Checker|testsystems/multichoicechecker_01]]
+    * [[Git Struktur Überprüfung|git-structure-check]]
     * [[GIT Checker|testsystems/gitchecker_01]]
     * [[Secrettoken Checker|testsystems/secrettokenchecker_01]]
     * [[SQL Checker|testsystems/sqlchecker_01]]
