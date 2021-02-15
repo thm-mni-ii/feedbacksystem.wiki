@@ -133,7 +133,7 @@ Der erste Parameter (`token`) enspricht einem Gilab Acess Token und dient zur Au
 
 ![Settings](images/wiki_sc_git_st_settings_acces_token.png)
 
-Bei der generation kann man ein Paar sachen einstellen. Zuerst kann man einen `Namen` für den `Access Token` festlegen, dieser dient aleinig zur Späteren identifikation und kann frei vergeben werde. Als nächstes kann man noch ein `Ablaufdatum` festlegen, hierbei ist es nur wichtig das der Token bei der Abgabe noch gültig ist. Zulezt legt man noch fest über Welche Berechtigungen der Access Token verfügt. Hierbei wird nur die Berechtigung `read_repository` benötigt.
+Bei der Generation müssen einige Einstellungen vorgenommen werden. Zuerst kann man einen `Namen` für den `Access Token` festlegen, dieser dient alleinig zur Späteren Identifikation und kann frei vergeben werden. Als nächstes kann man noch ein `Ablaufdatum` festlegen, hierbei ist es nur wichtig das der Token bei der Abgabe noch gültig ist. Zulezt legt man noch fest über Welche Berechtigungen der Access Token verfügt. Hierbei wird nur die Berechtigung `read_repository` benötigt.
 
 ![Access Token generieren](images/wiki_sc_git_st_create_access_token.png)
 
