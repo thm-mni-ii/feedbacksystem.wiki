@@ -1,5 +1,3 @@
-# WS Modul
-
 ### Generelle Funktionalitäten im ws Modul
 
 ### Grundstruktur des ws Moduls
