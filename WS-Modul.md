@@ -19,8 +19,8 @@
 - SQL scripts:
 - keystore:
 
-=== Tests:
+### Tests:
 
-=== Debugging:
+### Debugging:
 - Docker bis auf ws starten
 - ws starten
