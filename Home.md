@@ -21,5 +21,6 @@ Willkommen zur Wiki vom Feedbacksystem
   * [[Struktur des Systems|developer#struktur-des-systems]] 
   * [[Neuen Checker erstellen|developer#erstellung-eines-Checkers]]
   * [[Änderung deployen|developer#deployment]]
+  * [[Das WS Modul|ws Modul]]
 * [[Für Entwickler (neu)|developer]] 
 * [[Rest API]]
