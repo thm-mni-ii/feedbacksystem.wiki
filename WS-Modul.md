@@ -1,8 +1,10 @@
-=== Generelle Funktionalitäten im ws Modul
+# WS Modul
 
-=== Grundstruktur des ws Moduls
+### Generelle Funktionalitäten im ws Modul
 
-==== Scala:
+### Grundstruktur des ws Moduls
+
+#### Scala:
 
 - config:
 - controller:
@@ -11,7 +13,7 @@
 - services:
 - util:
 
-==== Resources:
+#### Resources:
 - application.yml:
 - static:
 - SQL scripts:
