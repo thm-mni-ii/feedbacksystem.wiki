@@ -1,4 +1,6 @@
 ### Generelle Funktionalitäten im ws Modul
+Das WebService Modul ist die Gateway des Feedbacksystem. Hier ist die zentrale API der Web-GUI implementiert und es finden die Datenbankzugriffe statt.
+
 
 ### Grundstruktur des ws Moduls
 
